@@ -1,0 +1,3667 @@
+openapi: 3.1.0
+info:
+  title: Chatty REST API
+  version: 0.4.0
+paths:
+  /health:
+    get:
+      summary: Health
+      operationId: health_health_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /ready:
+    get:
+      summary: Readiness
+      operationId: readiness_ready_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadinessResponse"
+  /v1/auth/telegram:
+    post:
+      summary: Auth Telegram
+      operationId: auth_telegram_v1_auth_telegram_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TelegramAuthRequest"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/auth/google:
+    post:
+      summary: Auth Google
+      operationId: auth_google_v1_auth_google_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GoogleAuthRequest"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/auth/refresh:
+    post:
+      summary: Auth Refresh
+      operationId: auth_refresh_v1_auth_refresh_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshRequest"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TokenResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/bot/meta:
+    get:
+      summary: Bot Meta
+      operationId: bot_meta_v1_bot_meta_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BotMetaResponse"
+      security:
+        - HTTPBearer: []
+  /v1/users/{user_id}/upsert:
+    post:
+      summary: Upsert User
+      operationId: upsert_user_v1_users__user_id__upsert_post
+      deprecated: true
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpsertUserRequest"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/users/{user_id}/access:
+    get:
+      summary: Check Access
+      operationId: check_access_v1_users__user_id__access_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+        - name: check
+          in: query
+          required: false
+          schema:
+            type: string
+            default: general
+            title: Check
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccessResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/users/{user_id}/settings:
+    get:
+      summary: Get Settings
+      operationId: get_settings_v1_users__user_id__settings_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSettings"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+    patch:
+      summary: Patch Settings
+      operationId: patch_settings_v1_users__user_id__settings_patch
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SettingsPatch"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSettings"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/users/{user_id}/settings/reset-conversation:
+    post:
+      summary: Reset Conversation
+      operationId: reset_conversation_v1_users__user_id__settings_reset_conversation_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSettings"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/messages:
+    post:
+      summary: Process Message
+      operationId: process_message_v1_messages_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProcessMessageRequest"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageApiResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/messages/opener:
+    post:
+      summary: Generate Opener
+      operationId: generate_opener_v1_messages_opener_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageApiResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/voice/transcribe:
+    post:
+      summary: Transcribe Voice
+      operationId: transcribe_voice_v1_voice_transcribe_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            title: User Id
+        - name: chat_id
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: integer
+              - type: "null"
+            title: Chat Id
+        - name: message_id
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: integer
+              - type: "null"
+            title: Message Id
+        - name: voice_file_id
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: string
+              - type: "null"
+            title: Voice File Id
+        - name: request_id
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: string
+              - type: "null"
+            title: Request Id
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/Body_transcribe_voice_v1_voice_transcribe_post"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TranscribeResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/voice-replies/{chat_id}/{message_id}/transcription:
+    put:
+      summary: Put Voice Reply Transcription
+      operationId: put_voice_reply_transcription_v1_voice_replies__chat_id___message_id__transcription_put
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: chat_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Chat Id
+        - name: message_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Message Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VoiceTranscriptionPut"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                title: Response Put Voice Reply Transcription V1 Voice Replies  Chat
+                  Id   Message Id  Transcription Put
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+    get:
+      summary: Get Voice Reply Transcription
+      operationId: get_voice_reply_transcription_v1_voice_replies__chat_id___message_id__transcription_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: chat_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Chat Id
+        - name: message_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Message Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  anyOf:
+                    - type: string
+                    - type: "null"
+                title: Response Get Voice Reply Transcription V1 Voice Replies  Chat
+                  Id   Message Id  Transcription Get
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/stt-reports:
+    post:
+      summary: Create Stt Report
+      operationId: create_stt_report_v1_stt_reports_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SttReportCreate"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+  /v1/admin/dashboard:
+    get:
+      summary: Admin Dashboard
+      operationId: admin_dashboard_v1_admin_dashboard_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardResponse"
+      security:
+        - HTTPBearer: []
+  /v1/admin/costs:
+    get:
+      summary: Admin Costs
+      operationId: admin_costs_v1_admin_costs_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 30
+            title: Days
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CostsResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/users:
+    get:
+      summary: Admin Users
+      operationId: admin_users_v1_admin_users_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: search
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Search
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+            default: last_message_at
+            title: Sort
+        - name: order
+          in: query
+          required: false
+          schema:
+            type: string
+            default: desc
+            title: Order
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            title: Page
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            title: Limit
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/users/{user_id}:
+    get:
+      summary: Admin User Detail
+      operationId: admin_user_detail_v1_admin_users__user_id__get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserDetailResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/users/{user_id}/ban:
+    post:
+      summary: Admin Ban User
+      operationId: admin_ban_user_v1_admin_users__user_id__ban_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BanRequest"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                title: Response Admin Ban User V1 Admin Users  User Id  Ban Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/users/{user_id}/unban:
+    post:
+      summary: Admin Unban User
+      operationId: admin_unban_user_v1_admin_users__user_id__unban_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                title: Response Admin Unban User V1 Admin Users  User Id  Unban Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/config:
+    get:
+      summary: Get Config
+      operationId: get_config_v1_config_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Get Config V1 Config Get
+      security:
+        - HTTPBearer: []
+    put:
+      summary: Put Config
+      operationId: put_config_v1_config_put
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConfigPut"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Put Config V1 Config Put
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+  /v1/config/metadata:
+    get:
+      summary: Get Config Metadata
+      operationId: get_config_metadata_v1_config_metadata_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConfigMetadataResponse"
+      security:
+        - HTTPBearer: []
+  /v1/admin/runtime:
+    get:
+      summary: Admin Runtime
+      operationId: admin_runtime_v1_admin_runtime_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RuntimeConfigResponse"
+      security:
+        - HTTPBearer: []
+  /v1/admin/ops/readiness:
+    get:
+      summary: Admin Ops Readiness
+      operationId: admin_ops_readiness_v1_admin_ops_readiness_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReadinessResponse"
+      security:
+        - HTTPBearer: []
+  /v1/admin/ops/health:
+    get:
+      summary: Admin Ops Health
+      operationId: admin_ops_health_v1_admin_ops_health_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 7
+            title: Days
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AdminOperationalHealthResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/ops/request-trace:
+    get:
+      summary: Admin Request Trace
+      operationId: admin_request_trace_v1_admin_ops_request_trace_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: request_id
+          in: query
+          required: true
+          schema:
+            type: string
+            title: Request Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RequestTraceResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/stt-reports:
+    get:
+      summary: Admin Stt Reports
+      operationId: admin_stt_reports_v1_admin_stt_reports_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Status
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            title: Page
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            title: Limit
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SttReportsResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/stt-reports/{report_id}/process:
+    post:
+      summary: Admin Process Stt Report
+      operationId: admin_process_stt_report_v1_admin_stt_reports__report_id__process_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: report_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Report Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                title: Response Admin Process Stt Report V1 Admin Stt Reports  Report
+                  Id  Process Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/integration-errors:
+    get:
+      summary: Admin Integration Errors
+      operationId: admin_integration_errors_v1_admin_integration_errors_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 7
+            title: Days
+        - name: step
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Step
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            title: Page
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            title: Limit
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/IntegrationErrorsResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/stt-eval/run:
+    post:
+      summary: Run Stt Eval
+      operationId: run_stt_eval_v1_admin_stt_eval_run_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              additionalProperties: true
+              type: object
+              title: Body
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Run Stt Eval V1 Admin Stt Eval Run Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+  /v1/admin/stt-eval/runs:
+    get:
+      summary: List Stt Eval Runs
+      operationId: list_stt_eval_runs_v1_admin_stt_eval_runs_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            title: Page
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            title: Limit
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response List Stt Eval Runs V1 Admin Stt Eval Runs Get
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/stt-eval/runs/{run_id}:
+    get:
+      summary: Get Stt Eval Run
+      operationId: get_stt_eval_run_v1_admin_stt_eval_runs__run_id__get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: run_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Run Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Get Stt Eval Run V1 Admin Stt Eval Runs  Run Id  Get
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/stt-eval/runs/{run_id}/model/{provider_name}/{model_name}:
+    get:
+      summary: Get Stt Eval Run Model Items
+      operationId: get_stt_eval_run_model_items_v1_admin_stt_eval_runs__run_id__model__provider_name___model_name__get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: run_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Run Id
+        - name: provider_name
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Provider Name
+        - name: model_name
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Model Name
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Get Stt Eval Run Model Items V1 Admin Stt Eval Runs  Run
+                  Id  Model  Provider Name   Model Name  Get
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/stt-eval/items/{item_id}/retest:
+    post:
+      summary: Retest Stt Eval Item
+      operationId: retest_stt_eval_item_v1_admin_stt_eval_items__item_id__retest_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Item Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Retest Stt Eval Item V1 Admin Stt Eval Items  Item
+                  Id  Retest Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/stt-eval/latest:
+    get:
+      summary: Get Stt Eval Latest
+      operationId: get_stt_eval_latest_v1_admin_stt_eval_latest_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Get Stt Eval Latest V1 Admin Stt Eval Latest Get
+      security:
+        - HTTPBearer: []
+  /v1/admin/stt-eval/history/{provider_name}/{model_name}:
+    get:
+      summary: Get Stt Eval Model History
+      operationId: get_stt_eval_model_history_v1_admin_stt_eval_history__provider_name___model_name__get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: provider_name
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Provider Name
+        - name: model_name
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Model Name
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Get Stt Eval Model History V1 Admin Stt Eval History  Provider
+                  Name   Model Name  Get
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/stt-eval/gemini-models:
+    get:
+      summary: Get Gemini Models
+      operationId: get_gemini_models_v1_admin_stt_eval_gemini_models_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Get Gemini Models V1 Admin Stt Eval Gemini Models
+                  Get
+      security:
+        - HTTPBearer: []
+  /v1/analytics/events:
+    post:
+      summary: Create Analytics Event
+      operationId: create_analytics_event_v1_analytics_events_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AnalyticsEventCreate"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsEventCreateResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+  /v1/admin/analytics/events:
+    get:
+      summary: Admin Analytics Events
+      operationId: admin_analytics_events_v1_admin_analytics_events_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 7
+            title: Days
+        - name: event_name
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Event Name
+        - name: user_id
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: integer
+              - type: "null"
+            title: User Id
+        - name: feature_key
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Feature Key
+        - name: experiment_key
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Experiment Key
+        - name: variant_key
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Variant Key
+        - name: source_service
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Source Service
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            title: Page
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            title: Limit
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyticsEventsResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/features/{feature_key}/evaluate:
+    get:
+      summary: Evaluate Feature
+      operationId: evaluate_feature_v1_features__feature_key__evaluate_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: feature_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Feature Key
+        - name: user_id
+          in: query
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeatureEvaluationResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/features/{feature_key}/exposures:
+    post:
+      summary: Record Feature Exposure
+      operationId: record_feature_exposure_v1_features__feature_key__exposures_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: feature_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Feature Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeatureExposureCreate"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeatureExposureResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/feature-flags:
+    get:
+      summary: Admin Feature Flags
+      operationId: admin_feature_flags_v1_admin_feature_flags_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: include_archived
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+            title: Include Archived
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeatureFlagsResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/feature-flags/{feature_key}:
+    put:
+      summary: Admin Put Feature Flag
+      operationId: admin_put_feature_flag_v1_admin_feature_flags__feature_key__put
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: feature_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Feature Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeatureFlagPut"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Admin Put Feature Flag V1 Admin Feature Flags  Feature
+                  Key  Put
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/feature-flags/{feature_key}/archive:
+    post:
+      summary: Admin Archive Feature Flag
+      operationId: admin_archive_feature_flag_v1_admin_feature_flags__feature_key__archive_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: feature_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Feature Key
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties:
+                  type: string
+                title: Response Admin Archive Feature Flag V1 Admin Feature Flags  Feature
+                  Key  Archive Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/feature-flags/{feature_key}/overrides:
+    get:
+      summary: Admin Feature Overrides
+      operationId: admin_feature_overrides_v1_admin_feature_flags__feature_key__overrides_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: feature_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Feature Key
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeatureOverridesResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+    put:
+      summary: Admin Put Feature Override
+      operationId: admin_put_feature_override_v1_admin_feature_flags__feature_key__overrides_put
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: feature_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Feature Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/FeatureOverridePut"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Admin Put Feature Override V1 Admin Feature Flags  Feature
+                  Key  Overrides Put
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/experiments:
+    get:
+      summary: Admin Experiments
+      operationId: admin_experiments_v1_admin_experiments_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExperimentsResponse"
+      security:
+        - HTTPBearer: []
+  /v1/admin/experiments/{experiment_key}:
+    put:
+      summary: Admin Put Experiment
+      operationId: admin_put_experiment_v1_admin_experiments__experiment_key__put
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: experiment_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Experiment Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExperimentPut"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Admin Put Experiment V1 Admin Experiments  Experiment
+                  Key  Put
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/experiments/{experiment_key}/variants/{variant_key}:
+    put:
+      summary: Admin Put Experiment Variant
+      operationId: admin_put_experiment_variant_v1_admin_experiments__experiment_key__variants__variant_key__put
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: experiment_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Experiment Key
+        - name: variant_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Variant Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExperimentVariantPut"
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Admin Put Experiment Variant V1 Admin Experiments  Experiment
+                  Key  Variants  Variant Key  Put
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/experiments/{experiment_key}/variants:
+    get:
+      summary: Admin Experiment Variants
+      operationId: admin_experiment_variants_v1_admin_experiments__experiment_key__variants_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: experiment_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Experiment Key
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExperimentVariantsResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/experiments/{experiment_key}/report:
+    get:
+      summary: Admin Experiment Report
+      operationId: admin_experiment_report_v1_admin_experiments__experiment_key__report_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: experiment_key
+          in: path
+          required: true
+          schema:
+            type: string
+            title: Experiment Key
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 30
+            title: Days
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExperimentReportResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/audit-log:
+    get:
+      summary: Admin Audit Log
+      operationId: admin_audit_log_v1_admin_audit_log_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: days
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 30
+            title: Days
+        - name: actor
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Actor
+        - name: target_type
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Target Type
+        - name: target_key
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Target Key
+        - name: action
+          in: query
+          required: false
+          schema:
+            type: string
+            default: ""
+            title: Action
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 1
+            title: Page
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            title: Limit
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditLogResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/auth/telegram-service:
+    post:
+      summary: Auth Telegram Service
+      operationId: auth_telegram_service_v1_auth_telegram_service_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TelegramServiceAuthRequest"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TelegramServiceAuthResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+  /v1/auth/logout:
+    post:
+      summary: Auth Logout
+      operationId: auth_logout_v1_auth_logout_post
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Auth Logout V1 Auth Logout Post
+      security:
+        - HTTPBearer: []
+  /v1/auth/link:
+    post:
+      summary: Auth Link
+      operationId: auth_link_v1_auth_link_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LinkRequest"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties:
+                  type: string
+                type: object
+                title: Response Auth Link V1 Auth Link Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+  /v1/users/me:
+    get:
+      summary: Users Me
+      operationId: users_me_v1_users_me_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserMeResponse"
+      security:
+        - HTTPBearer: []
+  /v1/users/me/history:
+    get:
+      summary: Users Me History
+      operationId: users_me_history_v1_users_me_history_get
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 50
+            title: Limit
+        - name: before
+          in: query
+          required: false
+          schema:
+            anyOf:
+              - type: integer
+              - type: "null"
+            title: Before
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HistoryResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/me/settings:
+    get:
+      summary: Web Settings
+      operationId: web_settings_v1_me_settings_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSettings"
+      security:
+        - HTTPBearer: []
+    patch:
+      summary: Web Update Settings
+      operationId: web_update_settings_v1_me_settings_patch
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SettingsPatch"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSettings"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+  /v1/me/reset-conversation:
+    post:
+      summary: Web Reset Conversation
+      operationId: web_reset_conversation_v1_me_reset_conversation_post
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserSettings"
+      security:
+        - HTTPBearer: []
+  /v1/me/messages:
+    post:
+      summary: Web Process Message
+      operationId: web_process_message_v1_me_messages_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProcessMessageRequest"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageApiResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+  /v1/me/messages/opener:
+    post:
+      summary: Web Generate Opener
+      operationId: web_generate_opener_v1_me_messages_opener_post
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageApiResponse"
+      security:
+        - HTTPBearer: []
+  /v1/me/voice/transcribe:
+    post:
+      summary: Web Transcribe Voice
+      operationId: web_transcribe_voice_v1_me_voice_transcribe_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/Body_web_transcribe_voice_v1_me_voice_transcribe_post"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TranscribeResponse"
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
+components:
+  schemas:
+    AccessResponse:
+      properties:
+        allowed:
+          type: boolean
+          title: Allowed
+        reason:
+          type: string
+          enum:
+            - ok
+            - banned
+            - private
+            - rate_limited
+          title: Reason
+          default: ok
+        reset_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          title: Reset At
+        limit_window:
+          anyOf:
+            - type: string
+              enum:
+                - short
+                - long
+            - type: "null"
+          title: Limit Window
+        maintenance_message:
+          type: string
+          title: Maintenance Message
+          default: ""
+        rate_limit_short_count:
+          type: integer
+          title: Rate Limit Short Count
+          default: 50
+        rate_limit_short_hours:
+          type: number
+          title: Rate Limit Short Hours
+          default: 12.0
+        rate_limit_long_count:
+          type: integer
+          title: Rate Limit Long Count
+          default: 250
+        rate_limit_long_days:
+          type: number
+          title: Rate Limit Long Days
+          default: 7.0
+      type: object
+      required:
+        - allowed
+      title: AccessResponse
+    AdminOperationalHealthResponse:
+      properties:
+        readiness:
+          $ref: "#/components/schemas/ReadinessResponse"
+        architecture_health:
+          additionalProperties: true
+          type: object
+          title: Architecture Health
+        retention:
+          additionalProperties: true
+          type: object
+          title: Retention
+        rollups:
+          additionalProperties: true
+          type: object
+          title: Rollups
+        data_sources:
+          additionalProperties: true
+          type: object
+          title: Data Sources
+      type: object
+      required:
+        - readiness
+      title: AdminOperationalHealthResponse
+    AnalyticsEventCreate:
+      properties:
+        event_name:
+          type: string
+          title: Event Name
+        source_service:
+          type: string
+          title: Source Service
+        occurred_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          title: Occurred At
+        user_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: User Id
+        request_id:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Request Id
+        practice_turn_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Practice Turn Id
+        feature_key:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Feature Key
+        experiment_key:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Experiment Key
+        variant_key:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Variant Key
+        assignment_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Assignment Id
+        integration_error_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Integration Error Id
+        metadata:
+          additionalProperties: true
+          type: object
+          title: Metadata
+      type: object
+      required:
+        - event_name
+        - source_service
+      title: AnalyticsEventCreate
+    AnalyticsEventCreateResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        status:
+          type: string
+          title: Status
+          default: ok
+      type: object
+      required:
+        - id
+      title: AnalyticsEventCreateResponse
+    AnalyticsEventsResponse:
+      properties:
+        events:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Events
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+        - events
+        - total
+      title: AnalyticsEventsResponse
+    AuditLogResponse:
+      properties:
+        entries:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Entries
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+        - entries
+        - total
+      title: AuditLogResponse
+    BanRequest:
+      properties:
+        ban_type:
+          type: string
+          title: Ban Type
+        ban_hours:
+          type: integer
+          title: Ban Hours
+          default: 24
+      type: object
+      required:
+        - ban_type
+      title: BanRequest
+    Body_transcribe_voice_v1_voice_transcribe_post:
+      properties:
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+      type: object
+      required:
+        - file
+      title: Body_transcribe_voice_v1_voice_transcribe_post
+    Body_web_transcribe_voice_v1_me_voice_transcribe_post:
+      properties:
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+      type: object
+      required:
+        - file
+      title: Body_web_transcribe_voice_v1_me_voice_transcribe_post
+    BotMetaResponse:
+      properties:
+        admin_telegram_ids:
+          items:
+            type: integer
+          type: array
+          title: Admin Telegram Ids
+      type: object
+      required:
+        - admin_telegram_ids
+      title: BotMetaResponse
+    ChatTurnResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        user_content:
+          type: string
+          title: User Content
+        input_source:
+          type: string
+          title: Input Source
+        source_platform:
+          type: string
+          enum:
+            - telegram
+            - web
+          title: Source Platform
+        ai_reply_text:
+          type: string
+          title: Ai Reply Text
+        correction:
+          anyOf:
+            - additionalProperties: true
+              type: object
+            - type: "null"
+          title: Correction
+        has_audio:
+          type: boolean
+          title: Has Audio
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+        - id
+        - user_content
+        - input_source
+        - source_platform
+        - ai_reply_text
+        - has_audio
+        - created_at
+      title: ChatTurnResponse
+    ConfigMetadataResponse:
+      properties:
+        items:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Items
+      type: object
+      required:
+        - items
+      title: ConfigMetadataResponse
+    ConfigPut:
+      properties:
+        values:
+          additionalProperties:
+            type: string
+          type: object
+          title: Values
+      type: object
+      required:
+        - values
+      title: ConfigPut
+    CorrectionResult:
+      properties:
+        original:
+          type: string
+          title: Original
+        corrected:
+          type: string
+          title: Corrected
+        mistakes:
+          items:
+            $ref: "#/components/schemas/Mistake"
+          type: array
+          title: Mistakes
+      type: object
+      required:
+        - original
+        - corrected
+      title: CorrectionResult
+    CostsResponse:
+      properties:
+        days:
+          type: integer
+          title: Days
+        period_start:
+          type: string
+          format: date-time
+          title: Period Start
+        period_end:
+          type: string
+          format: date-time
+          title: Period End
+        active_users:
+          type: integer
+          title: Active Users
+        billable_users:
+          type: integer
+          title: Billable Users
+        billable_turns:
+          type: integer
+          title: Billable Turns
+          default: 0
+        successful_practice_turns:
+          type: integer
+          title: Successful Practice Turns
+          default: 0
+        currency_totals:
+          additionalProperties:
+            type: number
+          type: object
+          title: Currency Totals
+        averages:
+          additionalProperties:
+            additionalProperties:
+              type: number
+            type: object
+          type: object
+          title: Averages
+        providers:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Providers
+      type: object
+      required:
+        - days
+        - period_start
+        - period_end
+        - active_users
+        - billable_users
+        - currency_totals
+        - averages
+        - providers
+      title: CostsResponse
+    DashboardResponse:
+      properties:
+        dau:
+          type: integer
+          title: Dau
+        wau:
+          type: integer
+          title: Wau
+        mau:
+          type: integer
+          title: Mau
+        total_users:
+          type: integer
+          title: Total Users
+        new_users_7d:
+          type: integer
+          title: New Users 7D
+        messages_today:
+          type: integer
+          title: Messages Today
+        settings_distributions:
+          additionalProperties:
+            items:
+              additionalProperties: true
+              type: object
+            type: array
+          type: object
+          title: Settings Distributions
+        usage_mix:
+          additionalProperties:
+            type: integer
+          type: object
+          title: Usage Mix
+        retention:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Retention
+        product_metrics:
+          additionalProperties: true
+          type: object
+          title: Product Metrics
+        bot_private:
+          type: boolean
+          title: Bot Private
+      type: object
+      required:
+        - dau
+        - wau
+        - mau
+        - total_users
+        - new_users_7d
+        - messages_today
+        - settings_distributions
+        - usage_mix
+        - retention
+        - bot_private
+      title: DashboardResponse
+    ExperimentPut:
+      properties:
+        feature_key:
+          type: string
+          title: Feature Key
+        name:
+          type: string
+          title: Name
+        primary_metric_key:
+          type: string
+          title: Primary Metric Key
+        description:
+          type: string
+          title: Description
+          default: ""
+        status:
+          type: string
+          title: Status
+          default: draft
+        eligibility_rules:
+          additionalProperties: true
+          type: object
+          title: Eligibility Rules
+        primary_event_name:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Primary Event Name
+        guardrail_metrics:
+          items: {}
+          type: array
+          title: Guardrail Metrics
+        owner:
+          type: string
+          title: Owner
+          default: product
+        assignment_salt:
+          type: string
+          title: Assignment Salt
+          default: default
+      type: object
+      required:
+        - feature_key
+        - name
+        - primary_metric_key
+      title: ExperimentPut
+    ExperimentReportResponse:
+      properties:
+        variants:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Variants
+      type: object
+      required:
+        - variants
+      title: ExperimentReportResponse
+    ExperimentVariantPut:
+      properties:
+        name:
+          type: string
+          title: Name
+        weight:
+          type: number
+          title: Weight
+        config:
+          additionalProperties: true
+          type: object
+          title: Config
+      type: object
+      required:
+        - name
+        - weight
+      title: ExperimentVariantPut
+    ExperimentVariantsResponse:
+      properties:
+        variants:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Variants
+      type: object
+      required:
+        - variants
+      title: ExperimentVariantsResponse
+    ExperimentsResponse:
+      properties:
+        experiments:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Experiments
+      type: object
+      required:
+        - experiments
+      title: ExperimentsResponse
+    FeatureEvaluationResponse:
+      properties:
+        feature_key:
+          type: string
+          title: Feature Key
+        enabled:
+          type: boolean
+          title: Enabled
+        variant_key:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Variant Key
+        experiment_key:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Experiment Key
+        assignment_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Assignment Id
+        experiment_assignment_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Experiment Assignment Id
+        reason:
+          type: string
+          title: Reason
+        bucket:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Bucket
+        tracking_context:
+          additionalProperties: true
+          type: object
+          title: Tracking Context
+      type: object
+      required:
+        - feature_key
+        - enabled
+        - reason
+      title: FeatureEvaluationResponse
+    FeatureExposureCreate:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+        request_id:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Request Id
+        surface:
+          type: string
+          title: Surface
+          default: bot
+        metadata:
+          additionalProperties: true
+          type: object
+          title: Metadata
+      type: object
+      required:
+        - user_id
+      title: FeatureExposureCreate
+    FeatureExposureResponse:
+      properties:
+        exposure_id:
+          type: integer
+          title: Exposure Id
+        decision:
+          $ref: "#/components/schemas/FeatureEvaluationResponse"
+      type: object
+      required:
+        - exposure_id
+        - decision
+      title: FeatureExposureResponse
+    FeatureFlagPut:
+      properties:
+        name:
+          type: string
+          title: Name
+        description:
+          type: string
+          title: Description
+          default: ""
+        enabled:
+          type: boolean
+          title: Enabled
+          default: false
+        rollout_percentage:
+          type: number
+          title: Rollout Percentage
+          default: 0.0
+        targeting_rules:
+          additionalProperties: true
+          type: object
+          title: Targeting Rules
+        default_variant_key:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Default Variant Key
+        owner:
+          type: string
+          title: Owner
+          default: product
+        assignment_salt:
+          type: string
+          title: Assignment Salt
+          default: default
+      type: object
+      required:
+        - name
+      title: FeatureFlagPut
+    FeatureFlagsResponse:
+      properties:
+        flags:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Flags
+      type: object
+      required:
+        - flags
+      title: FeatureFlagsResponse
+    FeatureOverridePut:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+        enabled:
+          type: boolean
+          title: Enabled
+        variant_key:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Variant Key
+        reason:
+          type: string
+          title: Reason
+          default: ""
+      type: object
+      required:
+        - user_id
+        - enabled
+      title: FeatureOverridePut
+    FeatureOverridesResponse:
+      properties:
+        overrides:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Overrides
+      type: object
+      required:
+        - overrides
+      title: FeatureOverridesResponse
+    GoogleAuthRequest:
+      properties:
+        id_token:
+          type: string
+          title: Id Token
+      type: object
+      required:
+        - id_token
+      title: GoogleAuthRequest
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: "#/components/schemas/ValidationError"
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    HealthResponse:
+      properties:
+        status:
+          type: string
+          title: Status
+        database:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Database
+      type: object
+      required:
+        - status
+      title: HealthResponse
+    HistoryResponse:
+      properties:
+        turns:
+          items:
+            $ref: "#/components/schemas/ChatTurnResponse"
+          type: array
+          title: Turns
+        next_cursor:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Next Cursor
+      type: object
+      required:
+        - turns
+      title: HistoryResponse
+    IntegrationErrorDetail:
+      properties:
+        step:
+          type: string
+          title: Step
+        error:
+          type: string
+          title: Error
+        traceback:
+          type: string
+          title: Traceback
+          default: ""
+      type: object
+      required:
+        - step
+        - error
+      title: IntegrationErrorDetail
+    IntegrationErrorsResponse:
+      properties:
+        errors:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Errors
+        total:
+          type: integer
+          title: Total
+        step_totals:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Step Totals
+        grouped_stats:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Grouped Stats
+        fallback_warnings:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Fallback Warnings
+        architecture_health:
+          additionalProperties: true
+          type: object
+          title: Architecture Health
+      type: object
+      required:
+        - errors
+        - total
+        - step_totals
+        - grouped_stats
+      title: IntegrationErrorsResponse
+    LinkRequest:
+      properties:
+        provider:
+          type: string
+          enum:
+            - telegram
+            - google
+          title: Provider
+        telegram:
+          anyOf:
+            - $ref: "#/components/schemas/TelegramAuthRequest"
+            - type: "null"
+        id_token:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Id Token
+      type: object
+      required:
+        - provider
+      title: LinkRequest
+    MessageApiResponse:
+      properties:
+        correction:
+          anyOf:
+            - $ref: "#/components/schemas/CorrectionResult"
+            - type: "null"
+        reply:
+          type: string
+          title: Reply
+          default: ""
+        reply_audio_base64:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Reply Audio Base64
+        tts_failed:
+          type: boolean
+          title: Tts Failed
+          default: false
+        timings:
+          $ref: "#/components/schemas/PipelineTimings"
+        integration_errors:
+          items:
+            $ref: "#/components/schemas/IntegrationErrorDetail"
+          type: array
+          title: Integration Errors
+        request_id:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Request Id
+        practice_turn_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Practice Turn Id
+        practice_turn_status:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Practice Turn Status
+        idempotent_replay:
+          type: boolean
+          title: Idempotent Replay
+          default: false
+        replay_status:
+          type: string
+          enum:
+            - none
+            - retained
+            - expired
+          title: Replay Status
+          default: none
+        voice_degraded:
+          type: boolean
+          title: Voice Degraded
+          default: false
+      type: object
+      title: MessageApiResponse
+    Mistake:
+      properties:
+        span:
+          type: string
+          title: Span
+        fix:
+          type: string
+          title: Fix
+        type:
+          type: string
+          title: Type
+        explanation:
+          type: string
+          title: Explanation
+        severity:
+          type: string
+          enum:
+            - critical
+            - minor
+          title: Severity
+      type: object
+      required:
+        - span
+        - fix
+        - type
+        - explanation
+        - severity
+      title: Mistake
+    PipelineTimings:
+      properties:
+        stt_ms:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Stt Ms
+        correction_ms:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Correction Ms
+        conversation_ms:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Conversation Ms
+        tts_ms:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Tts Ms
+      type: object
+      title: PipelineTimings
+    ProcessMessageRequest:
+      properties:
+        text:
+          type: string
+          title: Text
+        correction_mode:
+          type: string
+          title: Correction Mode
+        input_source:
+          type: string
+          enum:
+            - text
+            - voice
+          title: Input Source
+          default: text
+        source_platform:
+          type: string
+          enum:
+            - telegram
+            - web
+          title: Source Platform
+          default: telegram
+        stt_ms:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Stt Ms
+        record_usage:
+          type: boolean
+          title: Record Usage
+          default: true
+        request_id:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Request Id
+        idempotency_key:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Idempotency Key
+        caller_timeout_ms:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Caller Timeout Ms
+      type: object
+      required:
+        - text
+        - correction_mode
+      title: ProcessMessageRequest
+    ReadinessDependencyStatus:
+      properties:
+        name:
+          type: string
+          title: Name
+        status:
+          type: string
+          enum:
+            - ready
+            - degraded
+            - missing
+            - skipped
+          title: Status
+        required:
+          type: boolean
+          title: Required
+          default: true
+        detail:
+          type: string
+          title: Detail
+          default: ""
+      type: object
+      required:
+        - name
+        - status
+      title: ReadinessDependencyStatus
+    ReadinessResponse:
+      properties:
+        status:
+          type: string
+          enum:
+            - ready
+            - degraded
+          title: Status
+        ready:
+          type: boolean
+          title: Ready
+        checked_at:
+          type: string
+          format: date-time
+          title: Checked At
+        mode:
+          type: string
+          enum:
+            - compatibility
+            - production
+          title: Mode
+          default: compatibility
+        legacy_token_accepted:
+          type: boolean
+          title: Legacy Token Accepted
+          default: true
+        missing_scoped_tokens:
+          items:
+            type: string
+          type: array
+          title: Missing Scoped Tokens
+        dependencies:
+          items:
+            $ref: "#/components/schemas/ReadinessDependencyStatus"
+          type: array
+          title: Dependencies
+      type: object
+      required:
+        - status
+        - ready
+        - checked_at
+        - dependencies
+      title: ReadinessResponse
+    RefreshRequest:
+      properties:
+        refresh_token:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Refresh Token
+      type: object
+      title: RefreshRequest
+    RequestTraceResponse:
+      properties:
+        request_id:
+          type: string
+          title: Request Id
+        practice_turn:
+          anyOf:
+            - additionalProperties: true
+              type: object
+            - type: "null"
+          title: Practice Turn
+        usage_outcomes:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Usage Outcomes
+        provider_events:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Provider Events
+        integration_errors:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Integration Errors
+        analytics_events:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Analytics Events
+        audit_entries:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Audit Entries
+        sensitive_payloads_hidden:
+          type: boolean
+          title: Sensitive Payloads Hidden
+          default: true
+      type: object
+      required:
+        - request_id
+      title: RequestTraceResponse
+    RuntimeConfigResponse:
+      properties:
+        bot_private:
+          type: boolean
+          title: Bot Private
+        maintenance_message:
+          type: string
+          title: Maintenance Message
+        rate_limit_short_count:
+          type: integer
+          title: Rate Limit Short Count
+        rate_limit_short_hours:
+          type: number
+          title: Rate Limit Short Hours
+        rate_limit_long_count:
+          type: integer
+          title: Rate Limit Long Count
+        rate_limit_long_days:
+          type: number
+          title: Rate Limit Long Days
+        llm_provider:
+          type: string
+          title: Llm Provider
+        openai_correction_model:
+          type: string
+          title: Openai Correction Model
+        openai_conversation_model:
+          type: string
+          title: Openai Conversation Model
+        gemini_correction_model:
+          type: string
+          title: Gemini Correction Model
+        gemini_conversation_model:
+          type: string
+          title: Gemini Conversation Model
+        correction_temperature:
+          type: number
+          title: Correction Temperature
+        conversation_temperature:
+          type: number
+          title: Conversation Temperature
+        history_limit:
+          type: integer
+          title: History Limit
+        stt_provider:
+          type: string
+          title: Stt Provider
+        stt_model:
+          type: string
+          title: Stt Model
+        stt_prompt:
+          type: string
+          title: Stt Prompt
+        tts_provider:
+          type: string
+          title: Tts Provider
+        tts_model:
+          type: string
+          title: Tts Model
+        tts_voice:
+          type: string
+          title: Tts Voice
+        llm_timeout_seconds:
+          type: number
+          title: Llm Timeout Seconds
+        stt_timeout_seconds:
+          type: number
+          title: Stt Timeout Seconds
+        tts_timeout_seconds:
+          type: number
+          title: Tts Timeout Seconds
+        practice_turn_max_budget_ms:
+          type: integer
+          title: Practice Turn Max Budget Ms
+        practice_turn_min_fallback_budget_ms:
+          type: integer
+          title: Practice Turn Min Fallback Budget Ms
+        practice_turn_min_tts_budget_ms:
+          type: integer
+          title: Practice Turn Min Tts Budget Ms
+        max_message_chars:
+          type: integer
+          title: Max Message Chars
+        max_voice_bytes:
+          type: integer
+          title: Max Voice Bytes
+        max_transcript_chars:
+          type: integer
+          title: Max Transcript Chars
+        max_reply_audio_bytes:
+          type: integer
+          title: Max Reply Audio Bytes
+        admin_telegram_ids:
+          type: string
+          title: Admin Telegram Ids
+      type: object
+      required:
+        - bot_private
+        - maintenance_message
+        - rate_limit_short_count
+        - rate_limit_short_hours
+        - rate_limit_long_count
+        - rate_limit_long_days
+        - llm_provider
+        - openai_correction_model
+        - openai_conversation_model
+        - gemini_correction_model
+        - gemini_conversation_model
+        - correction_temperature
+        - conversation_temperature
+        - history_limit
+        - stt_provider
+        - stt_model
+        - stt_prompt
+        - tts_provider
+        - tts_model
+        - tts_voice
+        - llm_timeout_seconds
+        - stt_timeout_seconds
+        - tts_timeout_seconds
+        - practice_turn_max_budget_ms
+        - practice_turn_min_fallback_budget_ms
+        - practice_turn_min_tts_budget_ms
+        - max_message_chars
+        - max_voice_bytes
+        - max_transcript_chars
+        - max_reply_audio_bytes
+        - admin_telegram_ids
+      title: RuntimeConfigResponse
+    SettingsPatch:
+      properties:
+        level:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Level
+        topic:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Topic
+        session_topic_text:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Session Topic Text
+        pending_action:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Pending Action
+        corrections:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Corrections
+        corrections_explicit:
+          anyOf:
+            - type: boolean
+            - type: "null"
+          title: Corrections Explicit
+        reply_mode:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Reply Mode
+        voice_speed:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Voice Speed
+        ui_lang:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Ui Lang
+        explanation_lang:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Explanation Lang
+        explanations_in_your_language:
+          anyOf:
+            - type: boolean
+            - type: "null"
+          title: Explanations In Your Language
+        pronouns:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Pronouns
+        awaiting_topic_change_opener:
+          anyOf:
+            - type: boolean
+            - type: "null"
+          title: Awaiting Topic Change Opener
+        custom_topic:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Custom Topic
+        begin_custom_topic:
+          anyOf:
+            - type: boolean
+            - type: "null"
+          title: Begin Custom Topic
+        reset_conversation:
+          anyOf:
+            - type: boolean
+            - type: "null"
+          title: Reset Conversation
+        clear_awaiting_topic_change_opener:
+          anyOf:
+            - type: boolean
+            - type: "null"
+          title: Clear Awaiting Topic Change Opener
+      type: object
+      title: SettingsPatch
+    SttReportCreate:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+        chat_id:
+          type: integer
+          title: Chat Id
+        message_id:
+          type: integer
+          title: Message Id
+        transcript_text:
+          type: string
+          title: Transcript Text
+        voice_file_id:
+          type: string
+          title: Voice File Id
+      type: object
+      required:
+        - user_id
+        - chat_id
+        - message_id
+        - transcript_text
+        - voice_file_id
+      title: SttReportCreate
+    SttReportsResponse:
+      properties:
+        reports:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Reports
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+        - reports
+        - total
+      title: SttReportsResponse
+    TelegramAuthRequest:
+      properties:
+        id:
+          type: integer
+          title: Id
+        first_name:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: First Name
+        last_name:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Last Name
+        username:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Username
+        photo_url:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Photo Url
+        auth_date:
+          type: integer
+          title: Auth Date
+        hash:
+          type: string
+          title: Hash
+      type: object
+      required:
+        - id
+        - auth_date
+        - hash
+      title: TelegramAuthRequest
+    TelegramServiceAuthRequest:
+      properties:
+        telegram_id:
+          type: integer
+          title: Telegram Id
+        username:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Username
+        first_name:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: First Name
+      type: object
+      required:
+        - telegram_id
+      title: TelegramServiceAuthRequest
+    TelegramServiceAuthResponse:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+      type: object
+      required:
+        - user_id
+      title: TelegramServiceAuthResponse
+    TokenResponse:
+      properties:
+        access_token:
+          type: string
+          title: Access Token
+        refresh_token:
+          type: string
+          title: Refresh Token
+        token_type:
+          type: string
+          title: Token Type
+          default: bearer
+      type: object
+      required:
+        - access_token
+        - refresh_token
+      title: TokenResponse
+    TranscribeResponse:
+      properties:
+        text:
+          type: string
+          title: Text
+        latency_ms:
+          type: integer
+          title: Latency Ms
+        chat_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Chat Id
+        message_id:
+          anyOf:
+            - type: integer
+            - type: "null"
+          title: Message Id
+        request_id:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Request Id
+      type: object
+      required:
+        - text
+        - latency_ms
+      title: TranscribeResponse
+    UpsertUserRequest:
+      properties:
+        username:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Username
+        first_name:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: First Name
+      type: object
+      title: UpsertUserRequest
+    UserDetailResponse:
+      properties:
+        user:
+          $ref: "#/components/schemas/UserRecord"
+        settings:
+          $ref: "#/components/schemas/UserSettings"
+        total_messages:
+          type: integer
+          title: Total Messages
+        recent_turns:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Recent Turns
+      type: object
+      required:
+        - user
+        - settings
+        - total_messages
+      title: UserDetailResponse
+    UserListResponse:
+      properties:
+        users:
+          items:
+            $ref: "#/components/schemas/UserRecord"
+          type: array
+          title: Users
+        total:
+          type: integer
+          title: Total
+      type: object
+      required:
+        - users
+        - total
+      title: UserListResponse
+    UserMeResponse:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        last_seen_at:
+          type: string
+          format: date-time
+          title: Last Seen At
+        is_admin:
+          type: boolean
+          title: Is Admin
+        linked_providers:
+          items:
+            type: string
+          type: array
+          title: Linked Providers
+      type: object
+      required:
+        - user_id
+        - created_at
+        - last_seen_at
+        - is_admin
+        - linked_providers
+      title: UserMeResponse
+    UserRecord:
+      properties:
+        id:
+          type: integer
+          title: Id
+        username:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Username
+        first_name:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: First Name
+        first_seen_at:
+          type: string
+          format: date-time
+          title: First Seen At
+        last_seen_at:
+          type: string
+          format: date-time
+          title: Last Seen At
+        last_message_at:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          title: Last Message At
+        ban_status:
+          type: string
+          enum:
+            - none
+            - temporary
+            - permanent
+          title: Ban Status
+          default: none
+        ban_until:
+          anyOf:
+            - type: string
+              format: date-time
+            - type: "null"
+          title: Ban Until
+        is_admin:
+          type: boolean
+          title: Is Admin
+          default: false
+      type: object
+      required:
+        - id
+        - first_seen_at
+        - last_seen_at
+      title: UserRecord
+    UserSettings:
+      properties:
+        user_id:
+          type: integer
+          title: User Id
+        level:
+          type: string
+          enum:
+            - beginner
+            - intermediate
+            - advanced
+            - native
+          title: Level
+          default: intermediate
+        topic:
+          type: string
+          enum:
+            - everyday
+            - shopping
+            - housing
+            - work
+            - official
+            - health
+            - food
+            - social
+            - studies
+            - hobbies
+          title: Topic
+          default: everyday
+        corrections:
+          anyOf:
+            - type: string
+              enum:
+                - comprehensive
+                - critical
+            - type: "null"
+          title: Corrections
+        corrections_explicit:
+          type: boolean
+          title: Corrections Explicit
+          default: false
+        reply_mode:
+          type: string
+          enum:
+            - voice
+            - text
+          title: Reply Mode
+          default: voice
+        voice_speed:
+          type: string
+          enum:
+            - slow
+            - normal
+            - fast
+          title: Voice Speed
+          default: normal
+        ui_lang:
+          type: string
+          title: Ui Lang
+          default: en
+        explanation_lang:
+          type: string
+          title: Explanation Lang
+          default: en
+        explanations_in_your_language:
+          type: boolean
+          title: Explanations In Your Language
+          default: true
+        pronouns:
+          anyOf:
+            - type: string
+              enum:
+                - he
+                - she
+                - they
+            - type: "null"
+          title: Pronouns
+        session_topic_text:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Session Topic Text
+        pending_action:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Pending Action
+        awaiting_topic_change_opener:
+          type: boolean
+          title: Awaiting Topic Change Opener
+          default: false
+      type: object
+      required:
+        - user_id
+      title: UserSettings
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+              - type: string
+              - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+        - loc
+        - msg
+        - type
+      title: ValidationError
+    VoiceTranscriptionPut:
+      properties:
+        text:
+          type: string
+          title: Text
+        ttl_seconds:
+          type: integer
+          title: Ttl Seconds
+          default: 86400
+      type: object
+      required:
+        - text
+      title: VoiceTranscriptionPut
+  securitySchemes:
+    HTTPBearer:
+      type: http
+      scheme: bearer
