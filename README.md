@@ -6,6 +6,7 @@ Learner-facing browser client for the Chatty Slovenian tutor. It shares the inte
 
 ```bash
 cp .env.example .env.local
+# Safe public defaults are committed in .env.defaults; add only deployment overrides locally.
 npm install
 npm run dev
 ```

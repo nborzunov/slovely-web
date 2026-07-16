@@ -1806,6 +1806,122 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/phrase-of-the-day/trigger:
+    post:
+      summary: Trigger Phrase Of The Day
+      operationId: trigger_phrase_of_the_day_v1_admin_phrase_of_the_day_trigger_post
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhraseOfTheDayResponse"
+      security:
+        - HTTPBearer: []
+  /v1/admin/phrase-of-the-day/pending-broadcast:
+    get:
+      summary: Get Pending Broadcast
+      operationId: get_pending_broadcast_v1_admin_phrase_of_the_day_pending_broadcast_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                anyOf:
+                  - $ref: "#/components/schemas/PhraseOfTheDayResponse"
+                  - type: "null"
+                title: Response Get Pending Broadcast V1 Admin Phrase Of The Day Pending
+                  Broadcast Get
+      security:
+        - HTTPBearer: []
+  /v1/admin/phrase-of-the-day/{phrase_id}/mark-broadcasted:
+    post:
+      summary: Mark Phrase Broadcasted
+      operationId: mark_phrase_broadcasted_v1_admin_phrase_of_the_day__phrase_id__mark_broadcasted_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: phrase_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: Phrase Id
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+                title: Response Mark Phrase Broadcasted V1 Admin Phrase Of The Day  Phrase
+                  Id  Mark Broadcasted Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/users/telegram-ids:
+    get:
+      summary: Get All Telegram Ids
+      operationId: get_all_telegram_ids_v1_users_telegram_ids_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                items:
+                  type: integer
+                type: array
+                title: Response Get All Telegram Ids V1 Users Telegram Ids Get
+      security:
+        - HTTPBearer: []
+  /v1/admin/phrase-of-the-day:
+    get:
+      summary: Get Phrases Of The Day
+      operationId: get_phrases_of_the_day_v1_admin_phrase_of_the_day_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PhraseOfTheDayListResponse"
+      security:
+        - HTTPBearer: []
+  /v1/telegram/callback-query/phrase-feedback:
+    post:
+      summary: Handle Phrase Feedback
+      operationId: handle_phrase_feedback_v1_telegram_callback_query_phrase_feedback_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PhraseFeedbackRequest"
+        required: true
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                additionalProperties: true
+                type: object
+                title: Response Handle Phrase Feedback V1 Telegram Callback Query
+                  Phrase Feedback Post
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+      security:
+        - HTTPBearer: []
   /v1/me/settings:
     get:
       summary: Web Settings
@@ -2824,6 +2940,75 @@ components:
         - explanation
         - severity
       title: Mistake
+    PhraseFeedbackRequest:
+      properties:
+        phrase_id:
+          type: integer
+          title: Phrase Id
+        action:
+          type: string
+          enum:
+            - useful
+            - not_useful
+          title: Action
+      type: object
+      required:
+        - phrase_id
+        - action
+      title: PhraseFeedbackRequest
+    PhraseOfTheDayListResponse:
+      properties:
+        phrases:
+          items:
+            $ref: "#/components/schemas/PhraseOfTheDayResponse"
+          type: array
+          title: Phrases
+      type: object
+      required:
+        - phrases
+      title: PhraseOfTheDayListResponse
+    PhraseOfTheDayResponse:
+      properties:
+        id:
+          type: integer
+          title: Id
+        phrase_text:
+          type: string
+          title: Phrase Text
+        date_sent:
+          type: string
+          format: date-time
+          title: Date Sent
+        translation:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Translation
+        examples:
+          anyOf:
+            - items:
+                type: string
+              type: array
+            - type: "null"
+          title: Examples
+        useful_count:
+          type: integer
+          title: Useful Count
+        not_useful_count:
+          type: integer
+          title: Not Useful Count
+        telegram_broadcasted:
+          type: boolean
+          title: Telegram Broadcasted
+      type: object
+      required:
+        - id
+        - phrase_text
+        - date_sent
+        - useful_count
+        - not_useful_count
+        - telegram_broadcasted
+      title: PhraseOfTheDayResponse
     PipelineTimings:
       properties:
         stt_ms:

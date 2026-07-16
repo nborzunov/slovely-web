@@ -980,6 +980,108 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/v1/admin/phrase-of-the-day/trigger": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Trigger Phrase Of The Day */
+    post: operations["trigger_phrase_of_the_day_v1_admin_phrase_of_the_day_trigger_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/admin/phrase-of-the-day/pending-broadcast": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Pending Broadcast */
+    get: operations["get_pending_broadcast_v1_admin_phrase_of_the_day_pending_broadcast_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/admin/phrase-of-the-day/{phrase_id}/mark-broadcasted": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Mark Phrase Broadcasted */
+    post: operations["mark_phrase_broadcasted_v1_admin_phrase_of_the_day__phrase_id__mark_broadcasted_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/users/telegram-ids": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get All Telegram Ids */
+    get: operations["get_all_telegram_ids_v1_users_telegram_ids_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/admin/phrase-of-the-day": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Get Phrases Of The Day */
+    get: operations["get_phrases_of_the_day_v1_admin_phrase_of_the_day_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/telegram/callback-query/phrase-feedback": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Handle Phrase Feedback */
+    post: operations["handle_phrase_feedback_v1_telegram_callback_query_phrase_feedback_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/v1/me/settings": {
     parameters: {
       query?: never;
@@ -1646,6 +1748,43 @@ export interface components {
        * @enum {string}
        */
       severity: "critical" | "minor";
+    };
+    /** PhraseFeedbackRequest */
+    PhraseFeedbackRequest: {
+      /** Phrase Id */
+      phrase_id: number;
+      /**
+       * Action
+       * @enum {string}
+       */
+      action: "useful" | "not_useful";
+    };
+    /** PhraseOfTheDayListResponse */
+    PhraseOfTheDayListResponse: {
+      /** Phrases */
+      phrases: components["schemas"]["PhraseOfTheDayResponse"][];
+    };
+    /** PhraseOfTheDayResponse */
+    PhraseOfTheDayResponse: {
+      /** Id */
+      id: number;
+      /** Phrase Text */
+      phrase_text: string;
+      /**
+       * Date Sent
+       * Format: date-time
+       */
+      date_sent: string;
+      /** Translation */
+      translation?: string | null;
+      /** Examples */
+      examples?: string[] | null;
+      /** Useful Count */
+      useful_count: number;
+      /** Not Useful Count */
+      not_useful_count: number;
+      /** Telegram Broadcasted */
+      telegram_broadcasted: boolean;
     };
     /** PipelineTimings */
     PipelineTimings: {
@@ -4025,6 +4164,154 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["HistoryResponse"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  trigger_phrase_of_the_day_v1_admin_phrase_of_the_day_trigger_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PhraseOfTheDayResponse"];
+        };
+      };
+    };
+  };
+  get_pending_broadcast_v1_admin_phrase_of_the_day_pending_broadcast_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PhraseOfTheDayResponse"] | null;
+        };
+      };
+    };
+  };
+  mark_phrase_broadcasted_v1_admin_phrase_of_the_day__phrase_id__mark_broadcasted_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path: {
+        phrase_id: number;
+      };
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  get_all_telegram_ids_v1_users_telegram_ids_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": number[];
+        };
+      };
+    };
+  };
+  get_phrases_of_the_day_v1_admin_phrase_of_the_day_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["PhraseOfTheDayListResponse"];
+        };
+      };
+    };
+  };
+  handle_phrase_feedback_v1_telegram_callback_query_phrase_feedback_post: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json": components["schemas"]["PhraseFeedbackRequest"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": {
+            [key: string]: unknown;
+          };
         };
       };
       /** @description Validation Error */
