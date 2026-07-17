@@ -128,9 +128,16 @@ export function AccountScreen({
         })}
       </div>
       <aside className="plan-note">
-        <span>Future subscription</span>
-        <strong>Account-scoped</strong>
-        <p>When plans arrive, every linked platform will use the same entitlement.</p>
+        <span>{user.is_premium ? t("premiumActive") : t("premiumInactive")}</span>
+        <strong>{user.is_premium ? "Premium" : "Free trial"}</strong>
+        <p>
+          {user.is_premium
+            ? "Your subscription applies across Telegram and web."
+            : t("trialUsage", {
+                used: user.billable_usage,
+                limit: user.free_trial_limit,
+              })}
+        </p>
       </aside>
     </section>
   );

@@ -29,6 +29,9 @@ export const handlers = [
       last_seen_at: new Date().toISOString(),
       is_admin: false,
       linked_providers: ["telegram", "google"],
+      is_premium: false,
+      billable_usage: 4,
+      free_trial_limit: 10,
     }),
   ),
   http.get(`${env.VITE_API_URL}/v1/me/settings`, () => HttpResponse.json(mockSettings)),
@@ -65,6 +68,18 @@ export const scenarioHandlers = {
   ),
   rateLimit: http.post(`${env.VITE_API_URL}/v1/me/messages`, () =>
     HttpResponse.json({ detail: "Try later" }, { status: 429, headers: { "Retry-After": "12" } }),
+  ),
+  paywall: http.post(`${env.VITE_API_URL}/v1/me/messages`, () =>
+    HttpResponse.json(
+      {
+        detail: "You've used all 10 free practice messages.",
+        paywall: {
+          message: "You've used all 10 free practice messages.",
+          checkout_url: "https://checkout.stripe.com/test",
+        },
+      },
+      { status: 403 },
+    ),
   ),
   server: http.get(`${env.VITE_API_URL}/v1/users/me/history`, () =>
     HttpResponse.json({ detail: "Unavailable" }, { status: 503 }),

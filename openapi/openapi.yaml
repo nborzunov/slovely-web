@@ -664,6 +664,59 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/users/{user_id}/subscription:
+    post:
+      summary: Admin Grant Manual Subscription
+      operationId: admin_grant_subscription_v1_admin_users__user_id__subscription_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ManualSubscriptionRequest"
+      responses:
+        "204":
+          description: Subscription granted
+        "404":
+          description: User not found
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
+  /v1/admin/users/{user_id}/subscription/revoke:
+    post:
+      summary: Admin Revoke Manual Subscription
+      operationId: admin_revoke_subscription_v1_admin_users__user_id__subscription_revoke_post
+      security:
+        - HTTPBearer: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: integer
+            title: User Id
+      responses:
+        "204":
+          description: Manual subscription revoked
+        "404":
+          description: User not found
+        "422":
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HTTPValidationError"
   /v1/config:
     get:
       summary: Get Config
@@ -1989,6 +2042,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/MessageApiResponse"
+        "403":
+          description: Payment Required
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaywallResponse"
         "422":
           description: Validation Error
           content:
@@ -2008,6 +2067,23 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/MessageApiResponse"
+      security:
+        - HTTPBearer: []
+  /v1/me/subscription/checkout:
+    get:
+      summary: Web Subscription Checkout
+      operationId: web_subscription_checkout_v1_me_subscription_checkout_get
+      responses:
+        "200":
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutLinkResponse"
+        "409":
+          description: Already subscribed
+        "503":
+          description: Checkout unavailable
       security:
         - HTTPBearer: []
   /v1/me/voice/transcribe:
@@ -2234,6 +2310,90 @@ components:
       required:
         - ban_type
       title: BanRequest
+    ManualSubscriptionRequest:
+      properties:
+        duration_days:
+          type: integer
+          minimum: 1
+          maximum: 3650
+          default: 365
+          title: Duration Days
+      type: object
+      title: ManualSubscriptionRequest
+    PaywallResponse:
+      properties:
+        detail:
+          type: string
+          title: Detail
+        paywall:
+          type: object
+          properties:
+            message:
+              type: string
+            checkout_url:
+              anyOf:
+                - type: string
+                - type: "null"
+          required:
+            - message
+          title: Paywall
+        request_id:
+          anyOf:
+            - type: string
+            - type: "null"
+          title: Request Id
+      type: object
+      required:
+        - detail
+        - paywall
+      title: PaywallResponse
+    CheckoutLinkResponse:
+      properties:
+        checkout_url:
+          type: string
+          title: Checkout Url
+      type: object
+      required:
+        - checkout_url
+      title: CheckoutLinkResponse
+    SubscriptionRecord:
+      properties:
+        id:
+          type: integer
+          title: Id
+        user_id:
+          type: integer
+          title: User Id
+        provider:
+          type: string
+          title: Provider
+        provider_id:
+          type: string
+          title: Provider Id
+        status:
+          type: string
+          title: Status
+        expires_at:
+          type: string
+          format: date-time
+          title: Expires At
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+      type: object
+      required:
+        - id
+        - user_id
+        - provider
+        - provider_id
+        - status
+        - expires_at
+      title: SubscriptionRecord
     Body_transcribe_voice_v1_voice_transcribe_post:
       properties:
         file:
@@ -3600,6 +3760,23 @@ components:
           $ref: "#/components/schemas/UserRecord"
         settings:
           $ref: "#/components/schemas/UserSettings"
+        history:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: History
+        is_premium:
+          type: boolean
+          title: Is Premium
+        billable_usage:
+          type: integer
+          title: Billable Usage
+        subscriptions:
+          items:
+            $ref: "#/components/schemas/SubscriptionRecord"
+          type: array
+          title: Subscriptions
         total_messages:
           type: integer
           title: Total Messages
@@ -3613,7 +3790,6 @@ components:
       required:
         - user
         - settings
-        - total_messages
       title: UserDetailResponse
     UserListResponse:
       properties:
@@ -3651,6 +3827,15 @@ components:
             type: string
           type: array
           title: Linked Providers
+        is_premium:
+          type: boolean
+          title: Is Premium
+        billable_usage:
+          type: integer
+          title: Billable Usage
+        free_trial_limit:
+          type: integer
+          title: Free Trial Limit
       type: object
       required:
         - user_id
@@ -3658,6 +3843,9 @@ components:
         - last_seen_at
         - is_admin
         - linked_providers
+        - is_premium
+        - billable_usage
+        - free_trial_limit
       title: UserMeResponse
     UserRecord:
       properties:

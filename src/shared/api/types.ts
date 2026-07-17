@@ -14,7 +14,8 @@ export type HistoryPage = Omit<components["schemas"]["HistoryResponse"], "turns"
   turns: ChatTurn[];
 };
 
-export type ApiErrorKind = "auth" | "validation" | "rate-limit" | "offline" | "server" | "unknown";
+export type ApiErrorKind =
+  "auth" | "paywall" | "validation" | "rate-limit" | "offline" | "server" | "unknown";
 
 export class ApiError extends Error {
   constructor(
@@ -22,6 +23,7 @@ export class ApiError extends Error {
     public readonly status: number,
     public readonly kind: ApiErrorKind,
     public readonly retryAfter?: string,
+    public readonly paywall?: { message: string; checkoutUrl: string | null },
   ) {
     super(message);
   }

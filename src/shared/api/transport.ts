@@ -1,8 +1,10 @@
 import { env } from "../config/env";
+import { parsePaywallBody } from "./paywall";
 import { sessionController } from "../session/session-controller";
 import { ApiError, type ApiErrorKind } from "./types";
 
-function classify(status: number): ApiErrorKind {
+function classify(status: number, body?: unknown): ApiErrorKind {
+  if (status === 403 && parsePaywallBody(body)) return "paywall";
   if (status === 401 || status === 403) return "auth";
   if (status === 400 || status === 409 || status === 422) return "validation";
   if (status === 429) return "rate-limit";
@@ -12,17 +14,26 @@ function classify(status: number): ApiErrorKind {
 
 async function parseError(response: Response) {
   let message = response.statusText || "Request failed";
+  let body: unknown;
   try {
-    const data = (await response.json()) as { detail?: string };
-    if (typeof data.detail === "string") message = data.detail;
+    body = await response.json();
+    if (
+      typeof body === "object" &&
+      body !== null &&
+      typeof (body as { detail?: string }).detail === "string"
+    ) {
+      message = (body as { detail: string }).detail;
+    }
   } catch {
     // A safe status message is enough when an error body is not JSON.
   }
+  const paywall = parsePaywallBody(body);
   return new ApiError(
-    message,
+    paywall?.message ?? message,
     response.status,
-    classify(response.status),
+    classify(response.status, body),
     response.headers.get("Retry-After") ?? undefined,
+    paywall ?? undefined,
   );
 }
 

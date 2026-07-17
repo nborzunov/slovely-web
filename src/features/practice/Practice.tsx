@@ -92,11 +92,18 @@ export function Practice({ onReset }: { onReset: () => void }) {
       );
       void load();
     } catch (reason) {
+      const apiError = reason as ApiError;
+      if (apiError.kind === "paywall") {
+        setLocal((value) => value.filter((turn) => turn.id !== tempId));
+        if (source === "text") setDraft(clean);
+        setError(apiError);
+        return;
+      }
       setLocal((value) =>
         value.map((turn) => (turn.id === tempId ? { ...turn, state: "failed" } : turn)),
       );
       if (source === "text") setDraft(clean);
-      setError(reason as ApiError);
+      setError(apiError);
       throw reason;
     } finally {
       setPending(false);
@@ -142,12 +149,19 @@ export function Practice({ onReset }: { onReset: () => void }) {
         </Button>
       </header>
       {error && (
-        <Alert>
+        <Alert tone={error.kind === "paywall" ? "info" : "error"}>
           {error.kind === "offline"
             ? t("offline")
             : error.kind === "rate-limit"
               ? `Slow down for a moment${error.retryAfter ? `. Try again in ${error.retryAfter} seconds.` : "."}`
               : error.message}
+          {error.kind === "paywall" && error.paywall?.checkoutUrl && (
+            <p>
+              <a href={error.paywall.checkoutUrl} target="_blank" rel="noreferrer">
+                {t("subscribe")}
+              </a>
+            </p>
+          )}
         </Alert>
       )}
       <div className="turn-list" ref={listRef} aria-live="polite">
