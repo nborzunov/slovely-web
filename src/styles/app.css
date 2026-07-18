@@ -402,6 +402,8 @@
 }
 .feedback-swap span {
   color: var(--text-soft);
+}
+.feedback-swap-mistake span {
   text-decoration: line-through;
 }
 .feedback-swap strong {

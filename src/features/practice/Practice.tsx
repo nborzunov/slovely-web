@@ -2,7 +2,13 @@ import { ArrowUp, ChatCircleDots, Microphone } from "@phosphor-icons/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../../shared/api/client";
-import { ApiError, type ChatTurn, type MessageResponse, type Settings } from "../../shared/api/types";
+import {
+  ApiError,
+  type ChatTurn,
+  type MessageResponse,
+  type Settings,
+  type SettingsPatch,
+} from "../../shared/api/types";
 import { Button } from "../../shared/ui/Button";
 import { Alert, Skeleton } from "../../shared/ui/Feedback";
 import { CorrectionFeedback } from "./CorrectionFeedback";
@@ -44,7 +50,9 @@ export function Practice({
   const listRef = useRef<HTMLDivElement>(null);
   const turns = useMemo<LocalTurn[]>(() => [...normalizeTurns(pages), ...local], [pages, local]);
   const showTopicPicker =
-    !loading && turns.every((turn) => !turn.user_content) && (settings.awaiting_topic_change_opener || turns.length === 0);
+    !loading &&
+    turns.every((turn) => !turn.user_content) &&
+    (settings.awaiting_topic_change_opener || turns.length === 0);
 
   const appendAssistantTurn = (response: MessageResponse) => {
     setLocal((value) => [
@@ -148,21 +156,10 @@ export function Practice({
     const transcript = await api.transcribe(blob);
     await submit(transcript.text, "voice");
   };
-  const opener = async () => {
-    if (pending) return;
-    setPending(true);
-    setError(null);
-    try {
-      const response = await api.opener();
-      appendAssistantTurn(response);
-    } catch (reason) {
-      setError(reason as ApiError);
-    } finally {
-      setPending(false);
-    }
-  };
-
-  const chooseTopic = async (values: Partial<Settings>) => {
+  const startTopic = async (
+    values: SettingsPatch,
+    options: { onSuccess?: () => void; onValidationError?: () => void } = {},
+  ) => {
     if (pending) return;
     setPending(true);
     setError(null);
@@ -175,36 +172,11 @@ export function Practice({
       onSettingsChange(saved);
       const response = await api.opener();
       appendAssistantTurn(response);
-    } catch (reason) {
-      setError(reason as ApiError);
-    } finally {
-      setPending(false);
-    }
-  };
-
-  const handleTopicSelect = (topic: TopicValue) => {
-    void chooseTopic({ topic, session_topic_text: null });
-  };
-
-  const handleCustomTopicSubmit = async () => {
-    const clean = customTopic.trim();
-    if (!clean || pending) return;
-    setPending(true);
-    setError(null);
-    setTopicError(null);
-    try {
-      const saved = await api.updateSettings({
-        custom_topic: clean,
-        clear_awaiting_topic_change_opener: true,
-      });
-      onSettingsChange(saved);
-      const response = await api.opener();
-      appendAssistantTurn(response);
-      setCustomTopicOpen(false);
+      options.onSuccess?.();
     } catch (reason) {
       const apiError = reason as ApiError;
       if (apiError.kind === "validation") {
-        setCustomTopicOpen(false);
+        options.onValidationError?.();
         setTopicError(t("customTopicRejected"));
         return;
       }
@@ -212,6 +184,24 @@ export function Practice({
     } finally {
       setPending(false);
     }
+  };
+
+  const handleTopicSelect = (topic: TopicValue) => {
+    void startTopic({ topic, session_topic_text: null });
+  };
+
+  const handleCustomTopicSubmit = async () => {
+    const clean = customTopic.trim();
+    if (!clean || pending) return;
+    await startTopic(
+      {
+        custom_topic: clean,
+      },
+      {
+        onSuccess: () => setCustomTopicOpen(false),
+        onValidationError: () => setCustomTopicOpen(false),
+      },
+    );
   };
 
   return (

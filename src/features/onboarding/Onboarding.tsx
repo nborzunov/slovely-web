@@ -56,7 +56,7 @@ export function Onboarding({
     setSaving(true);
     setError(null);
     try {
-      const value = await api.updateSettings(draft as Partial<Settings>);
+      const value = await api.updateSettings(draft);
       await i18n.changeLanguage(value.ui_lang);
       localStorage.setItem("chatty-language", value.ui_lang);
       onComplete(value);

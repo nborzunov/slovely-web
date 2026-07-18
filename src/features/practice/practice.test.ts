@@ -65,13 +65,12 @@ beforeEach(() => {
     replay_status: "none",
     voice_degraded: false,
   });
-  vi.spyOn(api, "updateSettings").mockImplementation(
-    async (values) =>
-      ({
-        ...settings,
-        ...values,
-        awaiting_topic_change_opener: false,
-      }) as Settings,
+  vi.spyOn(api, "updateSettings").mockImplementation((values) =>
+    Promise.resolve({
+      ...settings,
+      ...values,
+      awaiting_topic_change_opener: false,
+    } as Settings),
   );
 });
 
@@ -97,7 +96,9 @@ describe("Practice", () => {
     const user = userEvent.setup();
     const { onSettingsChange } = renderPractice();
 
-    expect(await screen.findByRole("heading", { name: "Pick what you want to practice." })).toBeVisible();
+    expect(
+      await screen.findByRole("heading", { name: "Pick what you want to practice." }),
+    ).toBeVisible();
     await user.click(screen.getByRole("button", { name: "Food and cafes" }));
 
     await waitFor(() =>
@@ -115,18 +116,23 @@ describe("Practice", () => {
 
   it("falls back to the picker with a friendly message when a custom topic is rejected", async () => {
     const user = userEvent.setup();
-    vi.spyOn(api, "updateSettings").mockRejectedValue(
-      new ApiError("Rejected", 400, "validation"),
-    );
+    vi.spyOn(api, "updateSettings").mockRejectedValue(new ApiError("Rejected", 400, "validation"));
 
     renderPractice();
-    expect(await screen.findByRole("heading", { name: "Pick what you want to practice." })).toBeVisible();
+    expect(
+      await screen.findByRole("heading", { name: "Pick what you want to practice." }),
+    ).toBeVisible();
 
     await user.click(screen.getByRole("button", { name: "Write your own" }));
-    await user.type(screen.getByPlaceholderText("For example: asking my landlord about the heating"), "Politics at dinner");
+    await user.type(
+      screen.getByPlaceholderText("For example: asking my landlord about the heating"),
+      "Politics at dinner",
+    );
     await user.click(screen.getByRole("button", { name: "Start this topic" }));
 
-    expect(await screen.findByText("That topic did not work. Pick another one and try again.")).toBeVisible();
+    expect(
+      await screen.findByText("That topic did not work. Pick another one and try again."),
+    ).toBeVisible();
     expect(screen.getByRole("button", { name: "Write your own" })).toBeVisible();
     expect(api.opener).not.toHaveBeenCalled();
   });
@@ -161,7 +167,9 @@ describe("Practice", () => {
 
     expect(await screen.findByText("Mistakes")).toBeVisible();
     expect(screen.getByText("Fluency tip")).toBeVisible();
-    expect(screen.getByText("Say it again once, then keep going.")).toBeVisible();
+    expect(
+      screen.getByText("Optional: repeat it with the better version, or just continue."),
+    ).toBeVisible();
     expect(screen.queryByText(/"fluency_tip"/)).not.toBeInTheDocument();
   });
 

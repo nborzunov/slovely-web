@@ -40,7 +40,9 @@ describe("SettingsScreen", () => {
     await user.click(screen.getByRole("button", { name: /Advanced settings/i }));
 
     expect(await screen.findByLabelText("Reply format")).toBeVisible();
-    await waitFor(() => expect(api.track).toHaveBeenCalledWith("advanced_settings_opened", undefined));
+    await waitFor(() =>
+      expect(api.track).toHaveBeenCalledWith("advanced_settings_opened", undefined),
+    );
 
     await user.selectOptions(screen.getByLabelText("Reply format"), "voice");
 

@@ -5,14 +5,16 @@ function FeedbackBody({
   from,
   to,
   explanation,
+  variant,
 }: {
   from: string;
   to: string;
   explanation: string;
+  variant: "mistake" | "fluency";
 }) {
   return (
     <>
-      <p className="feedback-swap">
+      <p className={`feedback-swap feedback-swap-${variant}`}>
         <span>{from}</span>
         <strong>{to}</strong>
       </p>
@@ -37,7 +39,12 @@ export function CorrectionFeedback({ correction }: { correction: CorrectionResul
           <ul className="feedback-list">
             {mistakes.map((mistake, index) => (
               <li className="feedback-item" key={`${mistake.span}-${mistake.fix}-${index}`}>
-                <FeedbackBody from={mistake.span} to={mistake.fix} explanation={mistake.explanation} />
+                <FeedbackBody
+                  from={mistake.span}
+                  to={mistake.fix}
+                  explanation={mistake.explanation}
+                  variant="mistake"
+                />
               </li>
             ))}
           </ul>
@@ -51,6 +58,7 @@ export function CorrectionFeedback({ correction }: { correction: CorrectionResul
               from={fluencyTip.span}
               to={fluencyTip.suggestion}
               explanation={fluencyTip.explanation}
+              variant="fluency"
             />
             {fluencyTip.pattern && <p className="fluency-pattern">{fluencyTip.pattern}</p>}
           </div>

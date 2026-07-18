@@ -11,7 +11,10 @@ export type MessageRequest = components["schemas"]["ProcessMessageRequest"];
 export type MessageResponse = components["schemas"]["MessageApiResponse"];
 export type TranscribeResponse = components["schemas"]["TranscribeResponse"];
 export type SourcePlatform = "telegram" | "web";
-export type ChatTurn = Omit<components["schemas"]["ChatTurnResponse"], "source_platform" | "correction"> & {
+export type ChatTurn = Omit<
+  components["schemas"]["ChatTurnResponse"],
+  "source_platform" | "correction"
+> & {
   source_platform?: SourcePlatform;
   correction?: CorrectionResult | null;
 };

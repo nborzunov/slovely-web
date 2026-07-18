@@ -76,7 +76,11 @@ export function TopicPicker({
               {t(topic.labelKey)}
             </button>
           ))}
-          <button className="topic-button topic-button-custom" disabled={pending} onClick={onCustomTopicOpen}>
+          <button
+            className="topic-button topic-button-custom"
+            disabled={pending}
+            onClick={onCustomTopicOpen}
+          >
             {t("topicCustom")}
           </button>
         </div>

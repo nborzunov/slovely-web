@@ -97,7 +97,10 @@ export function SettingsScreen({
         {advancedOpen && (
           <div className="settings-grid settings-grid-advanced">
             <Field label={t("settingsReplyFormatLabel")}>
-              <Select value={draft.reply_mode} onChange={(event) => update("reply_mode", event.target.value)}>
+              <Select
+                value={draft.reply_mode}
+                onChange={(event) => update("reply_mode", event.target.value)}
+              >
                 <option value="text">Text</option>
                 <option value="voice">Voice in Telegram</option>
               </Select>
