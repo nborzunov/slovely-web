@@ -66,6 +66,8 @@ function AuthenticatedApp() {
             element={
               <Practice
                 key={resetKey}
+                settings={settings}
+                onSettingsChange={setSettings}
                 onReset={() => {
                   if (window.confirm("Reset this conversation? Your settings stay saved."))
                     void reset();

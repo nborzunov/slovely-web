@@ -2,9 +2,11 @@ import { ArrowUp, ChatCircleDots, Microphone } from "@phosphor-icons/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../../shared/api/client";
-import { ApiError, type ChatTurn, type MessageResponse } from "../../shared/api/types";
+import { ApiError, type ChatTurn, type MessageResponse, type Settings } from "../../shared/api/types";
 import { Button } from "../../shared/ui/Button";
-import { Alert, EmptyState, Skeleton } from "../../shared/ui/Feedback";
+import { Alert, Skeleton } from "../../shared/ui/Feedback";
+import { CorrectionFeedback } from "./CorrectionFeedback";
+import { TopicPicker, type TopicValue } from "./TopicPicker";
 import { VoiceComposer } from "./VoiceComposer";
 
 type LocalTurn = ChatTurn & { state?: "pending" | "failed" };
@@ -19,7 +21,15 @@ export function normalizeTurns(pages: ChatTurn[][]) {
   return [...map.values()].sort((a, b) => Date.parse(a.created_at) - Date.parse(b.created_at));
 }
 
-export function Practice({ onReset }: { onReset: () => void }) {
+export function Practice({
+  onReset,
+  settings,
+  onSettingsChange,
+}: {
+  onReset: () => void;
+  settings: Settings;
+  onSettingsChange: (settings: Settings) => void;
+}) {
   const { t } = useTranslation();
   const [pages, setPages] = useState<ChatTurn[][]>([]);
   const [cursor, setCursor] = useState<number | null | undefined>(undefined);
@@ -28,8 +38,30 @@ export function Practice({ onReset }: { onReset: () => void }) {
   const [local, setLocal] = useState<LocalTurn[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
+  const [topicError, setTopicError] = useState<string | null>(null);
+  const [customTopicOpen, setCustomTopicOpen] = useState(false);
+  const [customTopic, setCustomTopic] = useState("");
   const listRef = useRef<HTMLDivElement>(null);
   const turns = useMemo<LocalTurn[]>(() => [...normalizeTurns(pages), ...local], [pages, local]);
+  const showTopicPicker =
+    !loading && turns.every((turn) => !turn.user_content) && (settings.awaiting_topic_change_opener || turns.length === 0);
+
+  const appendAssistantTurn = (response: MessageResponse) => {
+    setLocal((value) => [
+      ...value,
+      {
+        id: -Date.now(),
+        user_content: "",
+        input_source: "text",
+        source_platform: "web",
+        ai_reply_text: responseText(response),
+        has_audio: false,
+        correction: response.correction,
+        created_at: new Date().toISOString(),
+      },
+    ]);
+  };
+
   const load = async (before?: number) => {
     const height = listRef.current?.scrollHeight ?? 0;
     const page = await api.history(before);
@@ -90,6 +122,9 @@ export function Practice({ onReset }: { onReset: () => void }) {
             : turn,
         ),
       );
+      if (settings.awaiting_topic_change_opener) {
+        onSettingsChange({ ...settings, awaiting_topic_change_opener: false, topic: "everyday" });
+      }
       void load();
     } catch (reason) {
       const apiError = reason as ApiError;
@@ -116,27 +151,69 @@ export function Practice({ onReset }: { onReset: () => void }) {
   const opener = async () => {
     if (pending) return;
     setPending(true);
+    setError(null);
     try {
       const response = await api.opener();
-      setLocal((value) => [
-        ...value,
-        {
-          id: -Date.now(),
-          user_content: "",
-          input_source: "text",
-          source_platform: "web",
-          ai_reply_text: responseText(response),
-          has_audio: false,
-          correction: null,
-          created_at: new Date().toISOString(),
-        },
-      ]);
+      appendAssistantTurn(response);
     } catch (reason) {
       setError(reason as ApiError);
     } finally {
       setPending(false);
     }
   };
+
+  const chooseTopic = async (values: Partial<Settings>) => {
+    if (pending) return;
+    setPending(true);
+    setError(null);
+    setTopicError(null);
+    try {
+      const saved = await api.updateSettings({
+        ...values,
+        clear_awaiting_topic_change_opener: true,
+      });
+      onSettingsChange(saved);
+      const response = await api.opener();
+      appendAssistantTurn(response);
+    } catch (reason) {
+      setError(reason as ApiError);
+    } finally {
+      setPending(false);
+    }
+  };
+
+  const handleTopicSelect = (topic: TopicValue) => {
+    void chooseTopic({ topic, session_topic_text: null });
+  };
+
+  const handleCustomTopicSubmit = async () => {
+    const clean = customTopic.trim();
+    if (!clean || pending) return;
+    setPending(true);
+    setError(null);
+    setTopicError(null);
+    try {
+      const saved = await api.updateSettings({
+        custom_topic: clean,
+        clear_awaiting_topic_change_opener: true,
+      });
+      onSettingsChange(saved);
+      const response = await api.opener();
+      appendAssistantTurn(response);
+      setCustomTopicOpen(false);
+    } catch (reason) {
+      const apiError = reason as ApiError;
+      if (apiError.kind === "validation") {
+        setCustomTopicOpen(false);
+        setTopicError(t("customTopicRejected"));
+        return;
+      }
+      setError(apiError);
+    } finally {
+      setPending(false);
+    }
+  };
+
   return (
     <section className="practice" aria-labelledby="practice-title">
       <header className="practice-header">
@@ -167,12 +244,20 @@ export function Practice({ onReset }: { onReset: () => void }) {
       <div className="turn-list" ref={listRef} aria-live="polite">
         {loading ? (
           <Skeleton lines={4} />
-        ) : turns.length === 0 ? (
-          <EmptyState
-            title={t("emptyTitle")}
-            body={t("emptyBody")}
-            action={t("opener")}
-            onAction={() => void opener()}
+        ) : showTopicPicker ? (
+          <TopicPicker
+            pending={pending}
+            error={topicError}
+            customTopic={customTopic}
+            customTopicOpen={customTopicOpen}
+            onCustomTopicChange={setCustomTopic}
+            onCustomTopicOpen={() => {
+              setTopicError(null);
+              setCustomTopicOpen(true);
+            }}
+            onCustomTopicCancel={() => setCustomTopicOpen(false)}
+            onCustomTopicSubmit={() => void handleCustomTopicSubmit()}
+            onSelectTopic={handleTopicSelect}
           />
         ) : (
           <>
@@ -185,15 +270,17 @@ export function Practice({ onReset }: { onReset: () => void }) {
             )}
             {turns.map((turn) => (
               <article className={`turn ${turn.state ? `turn-${turn.state}` : ""}`} key={turn.id}>
-                <div className="learner-message">
-                  {turn.input_source === "voice" && (
-                    <span className="source-label">
-                      <Microphone size={14} />
-                      {turn.source_platform === "web" ? t("webVoice") : t("telegramVoice")}
-                    </span>
-                  )}
-                  <p>{turn.user_content}</p>
-                </div>
+                {turn.user_content && (
+                  <div className="learner-message">
+                    {turn.input_source === "voice" && (
+                      <span className="source-label">
+                        <Microphone size={14} />
+                        {turn.source_platform === "web" ? t("webVoice") : t("telegramVoice")}
+                      </span>
+                    )}
+                    <p>{turn.user_content}</p>
+                  </div>
+                )}
                 {turn.state === "pending" ? (
                   <div className="reply-pending">
                     <span />
@@ -209,12 +296,7 @@ export function Practice({ onReset }: { onReset: () => void }) {
                       </span>
                       <div>
                         <p>{turn.ai_reply_text}</p>
-                        {turn.correction && (
-                          <details>
-                            <summary>See correction</summary>
-                            <pre>{JSON.stringify(turn.correction, null, 2)}</pre>
-                          </details>
-                        )}
+                        <CorrectionFeedback correction={turn.correction ?? null} />
                       </div>
                     </div>
                   )

@@ -4,6 +4,7 @@ import type {
   MessageRequest,
   MessageResponse,
   Settings,
+  SettingsPatch,
   TokenPair,
   TranscribeResponse,
   UserMe,
@@ -22,7 +23,7 @@ export const api = {
     ),
   me: () => apiFetch<UserMe>("/v1/users/me"),
   settings: () => apiFetch<Settings>("/v1/me/settings"),
-  updateSettings: (values: Partial<Settings>) =>
+  updateSettings: (values: SettingsPatch) =>
     apiFetch<Settings>("/v1/me/settings", { method: "PATCH", body: json(values) }),
   reset: () => apiFetch<Settings>("/v1/me/reset-conversation", { method: "POST" }),
   history: (before?: number) =>
@@ -30,6 +31,15 @@ export const api = {
   message: (request: MessageRequest) =>
     apiFetch<MessageResponse>("/v1/me/messages", { method: "POST", body: json(request) }),
   opener: () => apiFetch<MessageResponse>("/v1/me/messages/opener", { method: "POST" }),
+  track: (eventName: string, metadata?: Record<string, unknown>) =>
+    apiFetch("/v1/analytics/events", {
+      method: "POST",
+      body: json({
+        event_name: eventName,
+        source_service: "chatty-web",
+        metadata,
+      }),
+    }),
   transcribe: (file: Blob) => {
     const form = new FormData();
     form.append("file", file, "recording.webm");

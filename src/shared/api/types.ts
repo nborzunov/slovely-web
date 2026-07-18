@@ -3,12 +3,17 @@ import type { components } from "./generated";
 export type TokenPair = components["schemas"]["TokenResponse"];
 export type UserMe = components["schemas"]["UserMeResponse"];
 export type Settings = components["schemas"]["UserSettings"];
+export type SettingsPatch = components["schemas"]["SettingsPatch"];
+export type CorrectionResult = components["schemas"]["CorrectionResult"];
+export type Mistake = components["schemas"]["Mistake"];
+export type FluencyTip = components["schemas"]["FluencyTip"];
 export type MessageRequest = components["schemas"]["ProcessMessageRequest"];
 export type MessageResponse = components["schemas"]["MessageApiResponse"];
 export type TranscribeResponse = components["schemas"]["TranscribeResponse"];
 export type SourcePlatform = "telegram" | "web";
-export type ChatTurn = components["schemas"]["ChatTurnResponse"] & {
+export type ChatTurn = Omit<components["schemas"]["ChatTurnResponse"], "source_platform" | "correction"> & {
   source_platform?: SourcePlatform;
+  correction?: CorrectionResult | null;
 };
 export type HistoryPage = Omit<components["schemas"]["HistoryResponse"], "turns"> & {
   turns: ChatTurn[];

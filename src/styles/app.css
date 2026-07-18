@@ -281,6 +281,10 @@
   grid-template-columns: 2rem 1fr;
   gap: 0.75rem;
 }
+.chatty-reply > div {
+  display: grid;
+  gap: 0.85rem;
+}
 .reply-mark {
   display: grid;
   width: 2rem;
@@ -303,6 +307,114 @@
   background: var(--surface-strong);
   color: var(--text);
   white-space: pre-wrap;
+}
+.topic-picker {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background: var(--surface);
+}
+.topic-picker-copy p:not(.kicker) {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--text-soft);
+}
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.topic-button {
+  min-height: 58px;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background: var(--canvas);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.topic-button:hover:not(:disabled) {
+  border-color: var(--accent-strong);
+  background: var(--surface-strong);
+}
+.topic-button-custom {
+  grid-column: 1 / -1;
+}
+.custom-topic-card {
+  display: grid;
+  gap: 1rem;
+}
+.custom-topic-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+.correction-panel {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.correction-section {
+  display: grid;
+  gap: 0.65rem;
+}
+.correction-section h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.feedback-list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.feedback-item,
+.fluency-tip-card {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 0.9rem;
+  background: var(--surface-strong);
+}
+.correction-section-fluency .fluency-tip-card {
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--surface));
+}
+.feedback-swap,
+.feedback-explanation,
+.fluency-pattern,
+.repeat-nudge {
+  margin: 0;
+}
+.feedback-swap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.feedback-swap span {
+  color: var(--text-soft);
+  text-decoration: line-through;
+}
+.feedback-swap strong {
+  color: var(--text);
+}
+.feedback-explanation,
+.fluency-pattern,
+.repeat-nudge {
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+.fluency-pattern {
+  font-family: var(--font-mono);
 }
 .reply-pending {
   display: flex;
@@ -412,6 +524,26 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.3rem;
+}
+.settings-advanced {
+  margin-top: 1.5rem;
+}
+.advanced-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.settings-grid-advanced {
+  margin-top: 1rem;
 }
 .settings-page footer {
   display: flex;
@@ -543,6 +675,9 @@
   }
   .practice-header h1 {
     max-width: 8ch;
+  }
+  .topic-grid {
+    grid-template-columns: 1fr;
   }
   .learner-message {
     max-width: 88%;

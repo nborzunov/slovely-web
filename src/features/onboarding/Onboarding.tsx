@@ -40,7 +40,6 @@ export function Onboarding({
             ["beginner", "I am starting"],
             ["intermediate", "I can hold a simple conversation"],
             ["advanced", "I want nuance and precision"],
-            ["native", "I practice at native level"],
           ]
         : [
             ["he", "Masculine forms"],
