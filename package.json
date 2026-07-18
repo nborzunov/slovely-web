@@ -17,7 +17,7 @@
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "contract:generate": "openapi-typescript openapi/openapi.yaml -o src/shared/api/generated.ts",
+    "contract:generate": "openapi-typescript openapi/openapi.yaml -o src/shared/api/generated.ts && prettier --write src/shared/api/generated.ts",
     "contract:check": "npm run contract:generate && git diff --exit-code -- src/shared/api/generated.ts",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build"
   },
