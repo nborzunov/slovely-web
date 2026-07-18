@@ -2,7 +2,7 @@
 
 ## Public configuration
 
-- `VITE_API_URL`: deployed `chatty-rest` origin
+- `VITE_API_URL`: deployed `slovely-rest` origin
 - `VITE_TELEGRAM_BOT_NAME`: Telegram bot public name registered for the deployed hostname
 - `VITE_GOOGLE_CLIENT_ID`: Google OAuth public client ID registered for the deployed hostname
 - `VITE_APP_ENV`: `staging` or `production`

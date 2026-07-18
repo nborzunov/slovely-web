@@ -52,7 +52,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}, retry = 
       credentials: "include",
     });
   } catch {
-    throw new ApiError("Could not reach Chatty", 0, navigator.onLine ? "unknown" : "offline");
+    throw new ApiError("Could not reach Slovely", 0, navigator.onLine ? "unknown" : "offline");
   }
 
   if (response.status === 401 && retry) {

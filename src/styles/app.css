@@ -261,7 +261,7 @@
   background: var(--surface-strong);
 }
 .learner-message p,
-.chatty-reply p {
+.slovely-reply p {
   margin: 0;
   color: var(--text);
   line-height: 1.55;
@@ -275,13 +275,13 @@
   color: var(--text-soft);
   font-size: 0.75rem;
 }
-.chatty-reply {
+.slovely-reply {
   display: grid;
   max-width: 50rem;
   grid-template-columns: 2rem 1fr;
   gap: 0.75rem;
 }
-.chatty-reply > div {
+.slovely-reply > div {
   display: grid;
   gap: 0.85rem;
 }
@@ -296,11 +296,11 @@
   font-weight: 800;
   transform: rotate(-7deg);
 }
-.chatty-reply details {
+.slovely-reply details {
   margin-top: 0.75rem;
   color: var(--accent-strong);
 }
-.chatty-reply pre {
+.slovely-reply pre {
   overflow-x: auto;
   padding: 0.75rem;
   border-radius: 10px;

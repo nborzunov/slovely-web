@@ -40,7 +40,7 @@ export function Practice({
   const [pages, setPages] = useState<ChatTurn[][]>([]);
   const [cursor, setCursor] = useState<number | null | undefined>(undefined);
   const [loading, setLoading] = useState(true);
-  const [draft, setDraft] = useState(() => sessionStorage.getItem("chatty-draft") ?? "");
+  const [draft, setDraft] = useState(() => sessionStorage.getItem("slovely-draft") ?? "");
   const [local, setLocal] = useState<LocalTurn[]>([]);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
@@ -88,7 +88,7 @@ export function Practice({
     });
   }, []);
   useEffect(() => {
-    sessionStorage.setItem("chatty-draft", draft);
+    sessionStorage.setItem("slovely-draft", draft);
   }, [draft]);
   const submit = async (text: string, source: "text" | "voice") => {
     const clean = text.trim();
@@ -276,11 +276,11 @@ export function Practice({
                     <span />
                     <span />
                     <span />
-                    <span className="sr-only">Chatty is thinking</span>
+                    <span className="sr-only">Slovely is thinking</span>
                   </div>
                 ) : (
                   turn.ai_reply_text && (
-                    <div className="chatty-reply">
+                    <div className="slovely-reply">
                       <span className="reply-mark" aria-hidden>
                         č
                       </span>

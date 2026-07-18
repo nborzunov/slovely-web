@@ -41,7 +41,7 @@ function AuthenticatedApp() {
       </a>
       <aside className="side-nav">
         <div className="brand-mark compact">
-          <span>č</span>Chatty
+          <span>č</span>Slovely
         </div>
         <nav aria-label="Primary">
           <NavLink to="/practice">{t("practice")}</NavLink>
@@ -119,7 +119,7 @@ export default function App() {
     return (
       <main className="loading-page">
         <div className="brand-mark">
-          <span>č</span>Chatty
+          <span>č</span>Slovely
         </div>
         <Skeleton lines={3} />
       </main>

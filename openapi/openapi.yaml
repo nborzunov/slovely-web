@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Chatty REST API
+  title: Slovely REST API
   version: 0.4.0
 paths:
   /health:

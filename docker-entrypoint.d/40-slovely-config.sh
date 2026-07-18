@@ -6,7 +6,7 @@ default_value() {
 }
 
 cat > /usr/share/nginx/html/config.js <<EOF
-window.__CHATTY_CONFIG__ = {
+window.__SLOVELY_CONFIG__ = {
   VITE_API_URL: "${VITE_API_URL:-$(default_value VITE_API_URL)}",
   VITE_TELEGRAM_BOT_NAME: "${VITE_TELEGRAM_BOT_NAME:-$(default_value VITE_TELEGRAM_BOT_NAME)}",
   VITE_GOOGLE_CLIENT_ID: "${VITE_GOOGLE_CLIENT_ID:-$(default_value VITE_GOOGLE_CLIENT_ID)}",

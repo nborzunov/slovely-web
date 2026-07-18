@@ -2,7 +2,7 @@ import { z } from "zod";
 
 declare global {
   interface Window {
-    __CHATTY_CONFIG__?: Record<string, string>;
+    __SLOVELY_CONFIG__?: Record<string, string>;
   }
 }
 
@@ -13,7 +13,7 @@ const schema = z.object({
   VITE_APP_ENV: z.enum(["development", "test", "staging", "production"]).default("development"),
 });
 
-export const env = schema.parse({ ...import.meta.env, ...window.__CHATTY_CONFIG__ });
+export const env = schema.parse({ ...import.meta.env, ...window.__SLOVELY_CONFIG__ });
 export const providerConfig = {
   telegramReady: env.VITE_TELEGRAM_BOT_NAME.length > 0,
   googleReady: env.VITE_GOOGLE_CLIENT_ID.length > 0,

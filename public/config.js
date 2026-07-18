@@ -1,1 +1,1 @@
-window.__CHATTY_CONFIG__ = window.__CHATTY_CONFIG__ || {};
+window.__SLOVELY_CONFIG__ = window.__SLOVELY_CONFIG__ || {};

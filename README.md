@@ -1,6 +1,6 @@
-# chatty-web
+# slovely-web
 
-Learner-facing browser client for the Chatty Slovenian tutor. It shares the internal user account, learning settings, state, and conversation history with Telegram.
+Learner-facing browser client for the Slovely tutor. It shares the internal user account, learning settings, state, and conversation history with Telegram.
 
 ## Local setup
 
@@ -22,7 +22,7 @@ The default API is `http://localhost:8080`. Provider client IDs are public ident
 
 ## Architecture
 
-Feature code lives under `src/features`; API/session infrastructure, localization, design tokens, and primitives live under `src/shared`. The checked-in OpenAPI snapshot is copied from `chatty-spec/api/openapi.yaml`, then used to generate deterministic TypeScript types.
+Feature code lives under `src/features`; API/session infrastructure, localization, design tokens, and primitives live under `src/shared`. The checked-in OpenAPI snapshot is copied from `slovely-spec/api/openapi.yaml`, then used to generate deterministic TypeScript types.
 
 Access tokens remain in memory. Refresh uses the backend's HttpOnly, Secure, SameSite cookie with `credentials: include`; the app does not persist refresh tokens in JavaScript-readable storage.
 

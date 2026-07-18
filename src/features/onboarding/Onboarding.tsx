@@ -58,7 +58,7 @@ export function Onboarding({
     try {
       const value = await api.updateSettings(draft);
       await i18n.changeLanguage(value.ui_lang);
-      localStorage.setItem("chatty-language", value.ui_lang);
+      localStorage.setItem("slovely-language", value.ui_lang);
       onComplete(value);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Could not save your choices");
@@ -70,7 +70,7 @@ export function Onboarding({
     <main className="onboarding" id="main">
       <header>
         <div className="brand-mark">
-          <span>č</span>Chatty
+          <span>č</span>Slovely
         </div>
         <span className="step-count">
           {step + 1} of {steps.length}
@@ -82,7 +82,7 @@ export function Onboarding({
             ? "Your language"
             : name === "level"
               ? "Your Slovenian"
-              : "How Chatty addresses you"}
+              : "How Slovely addresses you"}
         </p>
         <h1>
           {step === 0

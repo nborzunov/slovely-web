@@ -35,7 +35,7 @@ export function SettingsScreen({
       onChange(saved);
       setDraft(saved);
       await i18n.changeLanguage(saved.ui_lang);
-      localStorage.setItem("chatty-language", saved.ui_lang);
+      localStorage.setItem("slovely-language", saved.ui_lang);
       setStatus("saved");
     } catch {
       setDraft(value);

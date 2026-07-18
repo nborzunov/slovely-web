@@ -23,4 +23,4 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
-      - run: docker build -t chatty-web:test .
+      - run: docker build -t slovely-web:test .

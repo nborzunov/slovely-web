@@ -3,7 +3,7 @@ import { initReactI18next } from "react-i18next";
 
 const en = {
   translation: {
-    brand: "Chatty",
+    brand: "Slovely",
     signInTitle: "Speak Slovenian.",
     signInBody:
       "Continue the same practice on Telegram and the web. Your history and settings stay together.",
@@ -22,7 +22,7 @@ const en = {
     retry: "Try again",
     loadOlder: "Load older practice",
     emptyTitle: "Start where you are.",
-    emptyBody: "Write a sentence or ask Chatty to open the conversation.",
+    emptyBody: "Write a sentence or ask Slovely to open the conversation.",
     opener: "Give me an opener",
     topicPickerKicker: "Choose a topic",
     topicPickerTitle: "Pick what you want to practice.",
@@ -68,7 +68,7 @@ const en = {
     premiumInactive: "Free trial",
     trialUsage: "{{used}} of {{limit}} free practice messages used",
     onboardingTitle: "Make practice sound like you",
-    onboardingBody: "A few choices help Chatty use the right level and Slovenian forms.",
+    onboardingBody: "A few choices help Slovely use the right level and Slovenian forms.",
     continue: "Continue",
     back: "Back",
     finish: "Start practicing",
@@ -166,7 +166,7 @@ const ru = {
 
 void i18n.use(initReactI18next).init({
   resources: { en, sl, ru },
-  lng: localStorage.getItem("chatty-language") ?? "en",
+  lng: localStorage.getItem("slovely-language") ?? "en",
   fallbackLng: "en",
   interpolation: { escapeValue: false },
 });

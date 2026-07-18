@@ -36,7 +36,7 @@ export const api = {
       method: "POST",
       body: json({
         event_name: eventName,
-        source_service: "chatty-web",
+        source_service: "slovely-web",
         metadata,
       }),
     }),

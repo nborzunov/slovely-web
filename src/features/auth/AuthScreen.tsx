@@ -85,7 +85,7 @@ export function AuthScreen() {
   return (
     <main className="auth-layout" id="main">
       <section className="auth-copy">
-        <div className="brand-mark" aria-label="Chatty">
+        <div className="brand-mark" aria-label="Slovely">
           <span>č</span>
           {t("brand")}
         </div>
