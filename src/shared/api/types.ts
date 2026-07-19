@@ -10,6 +10,13 @@ export type FluencyTip = components["schemas"]["FluencyTip"];
 export type MessageRequest = components["schemas"]["ProcessMessageRequest"];
 export type MessageResponse = components["schemas"]["MessageApiResponse"];
 export type TranscribeResponse = components["schemas"]["TranscribeResponse"];
+export type HowToSayResponse = {
+  query: string;
+  phrase_text: string;
+  translation: string;
+  examples: string[];
+  card_html: string;
+};
 export type SourcePlatform = "telegram" | "web";
 export type ChatTurn = Omit<
   components["schemas"]["ChatTurnResponse"],

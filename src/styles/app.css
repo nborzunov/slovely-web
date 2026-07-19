@@ -482,6 +482,27 @@
   opacity: 0.35;
   cursor: not-allowed;
 }
+
+.how-mode-button {
+  align-self: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control, 0.5rem);
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.78rem;
+  padding: 0.45rem 0.65rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.how-mode-button-active {
+  border-color: var(--text);
+  color: var(--text);
+  background: color-mix(in srgb, var(--surface-inverse) 8%, transparent);
+}
+.how-mode-button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
 .voice-composer {
   grid-column: 1 / -1;
   border-top: 1px solid var(--line);

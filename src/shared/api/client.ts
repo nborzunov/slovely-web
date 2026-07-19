@@ -1,6 +1,7 @@
 import { apiFetch } from "./transport";
 import type {
   HistoryPage,
+  HowToSayResponse,
   MessageRequest,
   MessageResponse,
   Settings,
@@ -30,6 +31,8 @@ export const api = {
     apiFetch<HistoryPage>(`/v1/users/me/history?limit=50${before ? `&before=${before}` : ""}`),
   message: (request: MessageRequest) =>
     apiFetch<MessageResponse>("/v1/me/messages", { method: "POST", body: json(request) }),
+  howToSay: (text: string) =>
+    apiFetch<HowToSayResponse>("/v1/me/how-to-say", { method: "POST", body: json({ text }) }),
   opener: () => apiFetch<MessageResponse>("/v1/me/messages/opener", { method: "POST" }),
   track: (eventName: string, metadata?: Record<string, unknown>) =>
     apiFetch("/v1/analytics/events", {
