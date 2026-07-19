@@ -18,3 +18,6 @@ export const providerConfig = {
   telegramReady: env.VITE_TELEGRAM_BOT_NAME.length > 0,
   googleReady: env.VITE_GOOGLE_CLIENT_ID.length > 0,
 };
+export const telegramBotUrl = providerConfig.telegramReady
+  ? `https://t.me/${env.VITE_TELEGRAM_BOT_NAME}`
+  : null;

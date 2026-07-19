@@ -1,9 +1,15 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { AuthScreen } from "./features/auth/AuthScreen";
+import { GetPage } from "./features/get/GetPage";
+import { PrivacyPage, TermsPage } from "./features/legal/LegalPage";
+import { NotFoundPage } from "./features/not-found/NotFoundPage";
+
+/* Authenticated web app is temporarily disabled. Uncomment when the web UI ships.
 import { Gear, SignOut, UserCircle } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { BrowserRouter, NavLink, Navigate, Route, Routes } from "react-router-dom";
+import { NavLink, Navigate } from "react-router-dom";
 import { AccountScreen } from "./features/account/AccountScreen";
-import { AuthScreen } from "./features/auth/AuthScreen";
 import { needsOnboarding, Onboarding } from "./features/onboarding/Onboarding";
 import { Practice } from "./features/practice/Practice";
 import { SettingsScreen } from "./features/settings/SettingsScreen";
@@ -112,12 +118,23 @@ function AuthenticatedApp() {
     </div>
   );
 }
+*/
 
 export default function App() {
-  const { state } = useSession();
+  // const { state } = useSession();
   return (
     <BrowserRouter>
-      {state === "signed-out" || state === "restoring" ? <AuthScreen /> : <AuthenticatedApp />}
+      <Routes>
+        <Route path="/" element={<AuthScreen />} />
+        <Route path="/get" element={<GetPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/practice" element={<NotFoundPage />} />
+        <Route path="/settings" element={<NotFoundPage />} />
+        <Route path="/account" element={<NotFoundPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+      {/* state === "signed-out" || state === "restoring" ? <AuthScreen /> : <AuthenticatedApp /> */}
     </BrowserRouter>
   );
 }

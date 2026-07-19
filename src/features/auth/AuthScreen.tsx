@@ -2,14 +2,23 @@ import {
   ArrowRight,
   ChatCircleDots,
   Check,
-  GoogleLogo,
   Microphone,
   Sparkle,
+} from "@phosphor-icons/react";
+import type { CSSProperties } from "react";
+import { Link } from "react-router-dom";
+import { LandingFooter } from "./LandingChrome";
+import { LandingReveal } from "./LandingReveal";
+import { LandingMotion } from "./LandingMotion";
+
+/* Web sign-in is temporarily disabled. Uncomment when the web UI ships.
+import {
+  GoogleLogo,
   TelegramLogo,
   X,
 } from "@phosphor-icons/react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { api } from "../../shared/api/client";
 import type { ApiError } from "../../shared/api/types";
@@ -111,10 +120,15 @@ function SignInMethods() {
         <GoogleLogo size={22} weight="bold" />
         {pending === "google" ? "Connecting..." : t("google")}
       </button>
-      <small>Your learning settings and conversations stay together across web and Telegram.</small>
+      <small>
+        Your learning settings and conversations stay together across web and Telegram. By
+        continuing, you agree to the <Link to="/terms">Terms of Use</Link> and acknowledge the{" "}
+        <Link to="/privacy">Privacy Notice</Link>.
+      </small>
     </div>
   );
 }
+*/
 
 const waveform = Array.from({ length: 34 }, (_, index) => index);
 
@@ -188,12 +202,8 @@ function TutorLoopPreview() {
 }
 
 export function AuthScreen() {
-  const [signInOpen, setSignInOpen] = useState(false);
-
-  const openSignIn = () => setSignInOpen(true);
-
   return (
-    <Dialog.Root open={signInOpen} onOpenChange={setSignInOpen}>
+    <LandingMotion>
       <div className="landing-page">
         <a className="skip-link" href="#main">
           Skip to content
@@ -209,26 +219,24 @@ export function AuthScreen() {
             <a href="#pricing">Pricing</a>
           </nav>
           <div className="landing-nav-actions">
-            <button className="landing-login" type="button" onClick={openSignIn}>
-              Log in
-            </button>
-            <button className="landing-cta landing-cta-small" type="button" onClick={openSignIn}>
+            {/* <button className="landing-login" type="button">Log in</button> */}
+            <Link className="landing-cta landing-cta-small" to="/get">
               Try Slovely
-            </button>
+            </Link>
           </div>
         </header>
 
-        <main id="main">
+        <main id="main" className="landing-main">
           <section className="landing-hero">
             <div className="landing-hero-copy">
-              <h1>Practice speaking Slovenian. Get better every day.</h1>
+              <h1>Speak Slovenian like you live here.</h1>
               <p>
-                Prepare for real-world conversations, get focused corrections, and learn more
-                natural ways to say what you mean.
+                Practise real conversations, get focused corrections, and find the natural words for
+                everyday life.
               </p>
-              <button className="landing-cta" type="button" onClick={openSignIn}>
+              <Link className="landing-cta" to="/get">
                 Try Slovely <ArrowRight size={19} weight="bold" />
-              </button>
+              </Link>
             </div>
 
             <div className="landing-hero-product">
@@ -258,101 +266,129 @@ export function AuthScreen() {
           </section>
 
           <section className="landing-loop" id="how-it-works">
-            <div className="landing-section-copy">
+            <LandingReveal className="landing-section-copy">
               <h2>Conversation is the lesson.</h2>
               <p>
                 Choose a situation, speak or type, and keep the exchange moving. Slovely helps after
                 every turn without interrupting your train of thought.
               </p>
-            </div>
+            </LandingReveal>
             <div className="loop-sequence">
-              <article>
+              <LandingReveal as="article" delay={0.04} y={20}>
                 <span>Speak</span>
                 <h3>Say what you would say outside.</h3>
-                <p>Practise by voice or text in situations that matter to your life in Slovenia.</p>
-              </article>
-              <article>
+                <p>
+                  Practise by voice or text in situations that matter to your life in Slovenia.
+                </p>
+              </LandingReveal>
+              <LandingReveal as="article" delay={0.1} y={20}>
                 <span>Notice</span>
                 <h3>Fix what changes the meaning.</h3>
                 <p>Get concise corrections with enough explanation to understand the pattern.</p>
-              </article>
-              <article>
+              </LandingReveal>
+              <LandingReveal as="article" delay={0.16} y={20}>
                 <span>Try again</span>
                 <h3>Make the better version yours.</h3>
-                <p>Use a natural alternative in the next reply and build confidence through use.</p>
-              </article>
+                <p>
+                  Use a natural alternative in the next reply and build confidence through use.
+                </p>
+              </LandingReveal>
             </div>
           </section>
 
           <section className="landing-places" id="why-slovely">
-            <div className="places-copy">
+            <LandingReveal className="places-copy">
               <h2>Built for the life you have here.</h2>
               <p>
-                Practise the conversations around work, study, errands, neighbors, and the plans
-                that take you across Slovenia.
+                Practise the conversations around work, study, errands, neighbors, and the plans that
+                take you across Slovenia.
               </p>
-            </div>
-            <figure className="place-photo place-photo-bled">
-              <img
-                src="/images/bled-walk.webp"
-                alt="Two people talking while walking beside Lake Bled"
-                width="1600"
-                height="1200"
-                loading="lazy"
-              />
+            </LandingReveal>
+            <LandingReveal className="place-photo place-photo-bled" as="figure" y={36}>
+              <div className="place-photo-media">
+                <img
+                  src="/images/bled-walk.webp"
+                  alt="Two people talking while walking beside Lake Bled"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Weekend plans and everyday small talk</figcaption>
-            </figure>
-            <figure className="place-photo place-photo-piran">
-              <img
-                src="/images/piran-market.webp"
-                alt="A shopper speaking with a produce vendor near Tartini Square in Piran"
-                width="1600"
-                height="1200"
-                loading="lazy"
-              />
+            </LandingReveal>
+            <LandingReveal
+              className="place-photo place-photo-piran"
+              as="figure"
+              delay={0.08}
+              y={36}
+            >
+              <div className="place-photo-media">
+                <img
+                  src="/images/piran-market.webp"
+                  alt="A shopper speaking with a produce vendor near Tartini Square in Piran"
+                  width="1600"
+                  height="1200"
+                  loading="lazy"
+                />
+              </div>
               <figcaption>Shopping, questions, and quick exchanges</figcaption>
-            </figure>
+            </LandingReveal>
           </section>
 
           <section className="landing-feedback">
-            <div className="feedback-statement">
-              <h2>Corrections you can use in your next sentence.</h2>
+            <LandingReveal className="feedback-statement">
+              <h2 className="story-text" aria-label="Corrections that stay with you">
+                {"Corrections that stay with you".split(" ").map((word) => (
+                  <span className="story-word" key={word}>
+                    {word}{" "}
+                  </span>
+                ))}
+              </h2>
               <p>
                 Slovely separates mistakes from optional fluency tips, so useful feedback never
                 becomes a wall of red ink.
               </p>
-            </div>
-            <div className="feedback-example">
+            </LandingReveal>
+            <LandingReveal className="feedback-example" delay={0.08} y={24}>
               <span>What you said</span>
               <p className="feedback-example-old">Danes grem na banka.</p>
               <span>Focused correction</span>
               <p>Danes grem na banko.</p>
               <span>More natural</span>
               <p>Danes skočim do banke.</p>
-            </div>
+            </LandingReveal>
           </section>
 
           <section className="landing-final" id="pricing">
-            <p>
-              Start with a free practice allowance. Continue with one subscription across web and
-              Telegram.
-            </p>
-            <h2>Your next Slovenian conversation can start here.</h2>
-            <button className="landing-cta landing-cta-light" type="button" onClick={openSignIn}>
-              Try Slovely <ArrowRight size={19} weight="bold" />
-            </button>
+            <LandingReveal y={20}>
+              {/* Restore when web is supported:
+              <p>
+                Start with a free practice allowance. Continue with one subscription across web
+                and Telegram.
+              </p>
+              */}
+              <p>Your next Slovenian conversation starts in Telegram.</p>
+              <h2>Your next Slovenian conversation can start here.</h2>
+              <Link className="landing-cta" to="/get">
+                Try Slovely <ArrowRight size={19} weight="bold" />
+              </Link>
+            </LandingReveal>
           </section>
         </main>
 
-        <footer className="landing-footer">
-          <span className="landing-wordmark">Slovely</span>
-          <p>Slovenian practice for the life you live.</p>
-          <button type="button" onClick={openSignIn}>
-            Log in
-          </button>
-        </footer>
+        <LandingFooter />
       </div>
+    </LandingMotion>
+  );
+}
 
+/* Web sign-in dialog temporarily disabled. Uncomment with SignInMethods when the web UI ships.
+export function AuthScreenWithSignIn() {
+  const [signInOpen, setSignInOpen] = useState(false);
+  const openSignIn = () => setSignInOpen(true);
+  return (
+    <Dialog.Root open={signInOpen} onOpenChange={setSignInOpen}>
+      ...landing...
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay landing-dialog-overlay" />
         <Dialog.Content className="dialog-content landing-dialog-content">
@@ -369,3 +405,4 @@ export function AuthScreen() {
     </Dialog.Root>
   );
 }
+*/

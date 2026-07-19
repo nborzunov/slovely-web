@@ -735,6 +735,7 @@
   font: inherit;
   font-weight: 800;
   line-height: 1;
+  text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
   box-shadow: 0 12px 34px rgb(189 23 31 / 0.16);
@@ -1181,6 +1182,120 @@
   color: var(--landing-text-soft);
   font-size: 0.82rem;
 }
+.landing-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+}
+.landing-footer nav a {
+  color: var(--landing-text);
+  font-weight: 700;
+  text-decoration: none;
+}
+.landing-footer-telegram {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.get-page .landing-nav,
+.not-found-page .landing-nav {
+  grid-template-columns: 1fr;
+}
+.get-main,
+.not-found-main {
+  width: min(100%, 44rem);
+  margin: 0 auto;
+  padding: 3.5rem clamp(1.25rem, 4vw, 3rem) 5rem;
+}
+.get-hero {
+  margin-bottom: 2.5rem;
+}
+.get-hero h1,
+.not-found-main h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 850;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+.get-hero p,
+.not-found-main p {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--landing-text-soft);
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+.get-platforms {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.get-platform {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--landing-line);
+  border-radius: var(--landing-radius);
+  background: var(--landing-surface);
+}
+.get-platform-available {
+  border-color: color-mix(in srgb, var(--landing-accent) 28%, var(--landing-line));
+  background: color-mix(in srgb, var(--landing-accent-soft) 55%, var(--landing-surface));
+}
+.get-platform-soon {
+  opacity: 0.72;
+}
+.get-platform-icon {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--landing-surface-soft);
+  color: var(--landing-text);
+}
+.get-platform-available .get-platform-icon {
+  background: var(--landing-accent-soft);
+  color: var(--landing-accent-strong);
+}
+.get-platform-copy h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.get-platform-copy p {
+  margin: 0;
+  color: var(--landing-text-soft);
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.get-platform-cta {
+  min-height: 46px;
+  padding: 0 1.1rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.get-platform-badge {
+  color: var(--landing-text-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.not-found-main {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  min-height: min(60dvh, 32rem);
+  align-content: center;
+}
 .landing-dialog-content {
   border-color: var(--landing-line, var(--line));
   background: #f7f8f5;
@@ -1391,6 +1506,15 @@
   .landing-footer p {
     grid-column: 1 / -1;
     grid-row: 2;
+  }
+  .get-platform {
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem 1rem;
+  }
+  .get-platform-cta,
+  .get-platform-badge {
+    grid-column: 2;
+    justify-self: start;
   }
   .landing-dialog-content {
     width: calc(100% - 2rem);
