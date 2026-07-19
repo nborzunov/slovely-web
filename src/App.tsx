@@ -115,16 +115,9 @@ function AuthenticatedApp() {
 
 export default function App() {
   const { state } = useSession();
-  if (state === "restoring")
-    return (
-      <main className="loading-page">
-        <div className="brand-mark">
-          <span>č</span>Slovely
-        </div>
-        <Skeleton lines={3} />
-      </main>
-    );
   return (
-    <BrowserRouter>{state === "signed-out" ? <AuthScreen /> : <AuthenticatedApp />}</BrowserRouter>
+    <BrowserRouter>
+      {state === "signed-out" || state === "restoring" ? <AuthScreen /> : <AuthenticatedApp />}
+    </BrowserRouter>
   );
 }

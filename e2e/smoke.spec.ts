@@ -3,7 +3,11 @@ import AxeBuilder from "@axe-core/playwright";
 
 test("signed-out experience is responsive and keyboard reachable", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Speak Slovenian." })).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Practice speaking Slovenian. Get better every day.",
+    }),
+  ).toBeVisible();
   await page.keyboard.press("Tab");
   await expect(page.locator(":focus")).toBeVisible();
   await expect(page.locator("body")).not.toHaveCSS("overflow-x", "scroll");
