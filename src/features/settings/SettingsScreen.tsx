@@ -110,9 +110,9 @@ export function SettingsScreen({
                 value={draft.voice_speed}
                 onChange={(event) => update("voice_speed", event.target.value)}
               >
-                <option value="slow">Slow</option>
-                <option value="normal">Normal</option>
-                <option value="fast">Fast</option>
+                <option value="slow">Slower (0.9×)</option>
+                <option value="normal">Normal (1×)</option>
+                <option value="fast">Faster (1.1×)</option>
               </Select>
             </Field>
             <Field label={t("settingsCorrectionExplanationsLabel")}>
