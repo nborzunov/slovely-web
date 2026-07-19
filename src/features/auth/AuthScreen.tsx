@@ -231,7 +231,7 @@ export function AuthScreen() {
             <div className="landing-hero-copy">
               <h1>Speak Slovenian like you live here.</h1>
               <p>
-                Practise real conversations, get focused corrections, and find the natural words for
+                Practice real conversations, get focused corrections, and find the natural words for
                 everyday life.
               </p>
               <Link className="landing-cta" to="/get">
@@ -278,7 +278,7 @@ export function AuthScreen() {
                 <span>Speak</span>
                 <h3>Say what you would say outside.</h3>
                 <p>
-                  Practise by voice or text in situations that matter to your life in Slovenia.
+                  Practice by voice or text in situations that matter to your life in Slovenia.
                 </p>
               </LandingReveal>
               <LandingReveal as="article" delay={0.1} y={20}>
@@ -300,7 +300,7 @@ export function AuthScreen() {
             <LandingReveal className="places-copy">
               <h2>Built for the life you have here.</h2>
               <p>
-                Practise the conversations around work, study, errands, neighbors, and the plans that
+                Practice the conversations around work, study, errands, neighbors, and the plans that
                 take you across Slovenia.
               </p>
             </LandingReveal>

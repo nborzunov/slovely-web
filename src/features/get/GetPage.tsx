@@ -26,7 +26,7 @@ function platforms(): Platform[] {
     {
       id: "telegram",
       name: "Telegram",
-      description: "Practise Slovenian in chat with voice and text.",
+      description: "Practice Slovenian in chat with voice and text.",
       icon: <TelegramLogo size={28} weight="fill" />,
       status: "available",
       href: telegramBotUrl,
