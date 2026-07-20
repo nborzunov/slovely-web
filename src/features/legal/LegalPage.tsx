@@ -2,7 +2,7 @@ import { ArrowLeft } from "@phosphor-icons/react";
 import { Link } from "react-router-dom";
 
 const EFFECTIVE_DATE = "19 July 2026";
-const CONTACT_EMAIL = "n.borzunov36@gmail.com";
+const CONTACT_EMAIL = "privacy@slovely.app";
 
 function LegalShell({
   title,
@@ -51,7 +51,7 @@ export function TermsPage() {
       <section>
         <h2>1. Who provides Slovely</h2>
         <p>
-          Slovely is operated by Nikolai Borzunov. You can contact the operator at{" "}
+          Slovely is operated by the Slovely service team. You can contact us at{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. In these terms, “Slovely”, “we”,
           and “us” refer to the operator and the service.
         </p>
@@ -214,8 +214,8 @@ export function PrivacyPage() {
       <section>
         <h2>1. Controller and scope</h2>
         <p>
-          Nikolai Borzunov is the controller responsible for personal data processed through
-          Slovely's web app and Telegram service. Contact:{" "}
+          The Slovely service operator is the controller responsible for personal data processed
+          through Slovely's web app and Telegram service. Contact:{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <p>
