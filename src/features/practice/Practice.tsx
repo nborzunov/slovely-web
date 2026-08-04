@@ -12,6 +12,7 @@ import {
 import { Button } from "../../shared/ui/Button";
 import { Alert, Skeleton } from "../../shared/ui/Feedback";
 import { CorrectionFeedback } from "./CorrectionFeedback";
+import { practiceErrorMessage } from "./practice-errors";
 import { TopicPicker, type TopicValue } from "./TopicPicker";
 import { VoiceComposer } from "./VoiceComposer";
 
@@ -112,7 +113,6 @@ export function Practice({
     try {
       const response = await api.message({
         text: clean,
-        correction_mode: "comprehensive",
         input_source: source,
         source_platform: "web",
         record_usage: true,
@@ -217,11 +217,7 @@ export function Practice({
       </header>
       {error && (
         <Alert tone={error.kind === "paywall" ? "info" : "error"}>
-          {error.kind === "offline"
-            ? t("offline")
-            : error.kind === "rate-limit"
-              ? `Slow down for a moment${error.retryAfter ? `. Try again in ${error.retryAfter} seconds.` : "."}`
-              : error.message}
+          {practiceErrorMessage(error, t)}
           {error.kind === "paywall" && error.paywall?.checkoutUrl && (
             <p>
               <a href={error.paywall.checkoutUrl} target="_blank" rel="noreferrer">

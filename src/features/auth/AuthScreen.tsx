@@ -1,134 +1,9 @@
-import {
-  ArrowRight,
-  ChatCircleDots,
-  Check,
-  Microphone,
-  Sparkle,
-} from "@phosphor-icons/react";
+import { ArrowRight, ChatCircleDots, Check, Microphone, Sparkle } from "@phosphor-icons/react";
 import type { CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { LandingFooter } from "./LandingChrome";
 import { LandingReveal } from "./LandingReveal";
 import { LandingMotion } from "./LandingMotion";
-
-/* Web sign-in is temporarily disabled. Uncomment when the web UI ships.
-import {
-  GoogleLogo,
-  TelegramLogo,
-  X,
-} from "@phosphor-icons/react";
-import * as Dialog from "@radix-ui/react-dialog";
-import { useEffect, useRef, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { api } from "../../shared/api/client";
-import type { ApiError } from "../../shared/api/types";
-import { env, providerConfig } from "../../shared/config/env";
-import { useSession } from "../../shared/session/SessionProvider";
-import { Alert } from "../../shared/ui/Feedback";
-
-declare global {
-  interface Window {
-    onTelegramAuth?: (user: Record<string, unknown>) => void;
-    google?: {
-      accounts: {
-        id: {
-          initialize: (value: {
-            client_id: string;
-            callback: (value: { credential: string }) => void;
-          }) => void;
-          prompt: () => void;
-        };
-      };
-    };
-  }
-}
-
-function SignInMethods() {
-  const { t } = useTranslation();
-  const { establish, message } = useSession();
-  const [error, setError] = useState<string | null>(message ? t(message) : null);
-  const [pending, setPending] = useState<"telegram" | "google" | null>(null);
-  const telegramRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!providerConfig.telegramReady || !telegramRef.current) return;
-    window.onTelegramAuth = (payload) => {
-      setPending("telegram");
-      void api
-        .authTelegram(payload)
-        .then(establish)
-        .catch((reason: ApiError) => setError(reason.message))
-        .finally(() => setPending(null));
-    };
-    const script = document.createElement("script");
-    script.src = "https://telegram.org/js/telegram-widget.js?22";
-    script.async = true;
-    script.dataset.telegramLogin = env.VITE_TELEGRAM_BOT_NAME;
-    script.dataset.size = "large";
-    script.dataset.onauth = "onTelegramAuth(user)";
-    script.dataset.requestAccess = "write";
-    telegramRef.current.append(script);
-    return () => {
-      script.remove();
-      delete window.onTelegramAuth;
-    };
-  }, [establish]);
-
-  const google = () => {
-    if (!providerConfig.googleReady) return setError(t("providerMissing"));
-    setPending("google");
-    const run = () => {
-      window.google?.accounts.id.initialize({
-        client_id: env.VITE_GOOGLE_CLIENT_ID,
-        callback: ({ credential }) =>
-          void api
-            .authGoogle(credential)
-            .then(establish)
-            .catch((reason: ApiError) => setError(reason.message))
-            .finally(() => setPending(null)),
-      });
-      window.google?.accounts.id.prompt();
-    };
-    if (window.google) return run();
-    const script = document.createElement("script");
-    script.src = "https://accounts.google.com/gsi/client";
-    script.async = true;
-    script.onload = run;
-    script.onerror = () => {
-      setError("Could not load Google sign-in");
-      setPending(null);
-    };
-    document.head.append(script);
-  };
-
-  return (
-    <div className="landing-sign-in">
-      {error && <Alert>{error}</Alert>}
-      <div ref={telegramRef} className="provider-slot">
-        {!providerConfig.telegramReady && (
-          <button
-            className="provider-button"
-            onClick={() => setError(t("providerMissing"))}
-            disabled={pending !== null}
-          >
-            <TelegramLogo size={22} weight="fill" />
-            {t("telegram")}
-          </button>
-        )}
-      </div>
-      <button className="provider-button" onClick={google} disabled={pending !== null}>
-        <GoogleLogo size={22} weight="bold" />
-        {pending === "google" ? "Connecting..." : t("google")}
-      </button>
-      <small>
-        Your learning settings and conversations stay together across web and Telegram. By
-        continuing, you agree to the <Link to="/terms">Terms of Use</Link> and acknowledge the{" "}
-        <Link to="/privacy">Privacy Notice</Link>.
-      </small>
-    </div>
-  );
-}
-*/
 
 const waveform = Array.from({ length: 34 }, (_, index) => index);
 
@@ -277,9 +152,7 @@ export function AuthScreen() {
               <LandingReveal as="article" delay={0.04} y={20}>
                 <span>Speak</span>
                 <h3>Say what you would say outside.</h3>
-                <p>
-                  Practice by voice or text in situations that matter to your life in Slovenia.
-                </p>
+                <p>Practice by voice or text in situations that matter to your life in Slovenia.</p>
               </LandingReveal>
               <LandingReveal as="article" delay={0.1} y={20}>
                 <span>Notice</span>
@@ -289,9 +162,7 @@ export function AuthScreen() {
               <LandingReveal as="article" delay={0.16} y={20}>
                 <span>Try again</span>
                 <h3>Make the better version yours.</h3>
-                <p>
-                  Use a natural alternative in the next reply and build confidence through use.
-                </p>
+                <p>Use a natural alternative in the next reply and build confidence through use.</p>
               </LandingReveal>
             </div>
           </section>
@@ -300,8 +171,8 @@ export function AuthScreen() {
             <LandingReveal className="places-copy">
               <h2>Built for the life you have here.</h2>
               <p>
-                Practice the conversations around work, study, errands, neighbors, and the plans that
-                take you across Slovenia.
+                Practice the conversations around work, study, errands, neighbors, and the plans
+                that take you across Slovenia.
               </p>
             </LandingReveal>
             <LandingReveal className="place-photo place-photo-bled" as="figure" y={36}>
@@ -381,28 +252,3 @@ export function AuthScreen() {
     </LandingMotion>
   );
 }
-
-/* Web sign-in dialog temporarily disabled. Uncomment with SignInMethods when the web UI ships.
-export function AuthScreenWithSignIn() {
-  const [signInOpen, setSignInOpen] = useState(false);
-  const openSignIn = () => setSignInOpen(true);
-  return (
-    <Dialog.Root open={signInOpen} onOpenChange={setSignInOpen}>
-      ...landing...
-      <Dialog.Portal>
-        <Dialog.Overlay className="dialog-overlay landing-dialog-overlay" />
-        <Dialog.Content className="dialog-content landing-dialog-content">
-          <Dialog.Title>Try Slovely</Dialog.Title>
-          <Dialog.Description>
-            Choose an account to start or continue your Slovenian practice.
-          </Dialog.Description>
-          <SignInMethods />
-          <Dialog.Close className="icon-button dialog-close" aria-label="Close">
-            <X size={20} />
-          </Dialog.Close>
-        </Dialog.Content>
-      </Dialog.Portal>
-    </Dialog.Root>
-  );
-}
-*/

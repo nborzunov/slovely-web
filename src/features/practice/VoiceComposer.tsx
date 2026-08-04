@@ -1,8 +1,10 @@
 import { Microphone, Stop, Trash } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ApiError } from "../../shared/api/types";
 import { Button } from "../../shared/ui/Button";
 import { Alert } from "../../shared/ui/Feedback";
+import { practiceErrorMessage } from "./practice-errors";
 import { canRecord, MAX_RECORDING_SECONDS, VoiceRecorder, type RecorderState } from "./recorder";
 
 export function VoiceComposer({
@@ -66,7 +68,13 @@ export function VoiceComposer({
       discard();
     } catch (reason) {
       setState("review");
-      setError(reason instanceof Error ? reason.message : "Could not send recording");
+      setError(
+        reason instanceof ApiError
+          ? practiceErrorMessage(reason, t)
+          : reason instanceof Error
+            ? reason.message
+            : t("voiceUnavailable"),
+      );
     }
   };
   return (

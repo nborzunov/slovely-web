@@ -1,10 +1,4 @@
-import {
-  AppleLogo,
-  ArrowRight,
-  Globe,
-  GooglePlayLogo,
-  TelegramLogo,
-} from "@phosphor-icons/react";
+import { AppleLogo, ArrowRight, Globe, GooglePlayLogo, TelegramLogo } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { telegramBotUrl } from "../../shared/config/env";

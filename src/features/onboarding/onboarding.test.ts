@@ -10,8 +10,6 @@ const settings = {
   user_id: 1,
   level: "intermediate",
   topic: "everyday",
-  corrections: "comprehensive",
-  corrections_explicit: false,
   reply_mode: "text",
   voice_speed: "normal",
   ui_lang: "en",

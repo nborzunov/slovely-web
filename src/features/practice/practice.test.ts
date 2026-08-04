@@ -27,8 +27,6 @@ const settings = {
   user_id: 1,
   level: "intermediate",
   topic: "everyday",
-  corrections: "comprehensive",
-  corrections_explicit: false,
   reply_mode: "text",
   voice_speed: "normal",
   ui_lang: "en",
@@ -58,6 +56,7 @@ beforeEach(() => {
   vi.spyOn(api, "opener").mockResolvedValue({
     reply: "Povej mi, kaj rada kuhaš.",
     correction: null,
+    correction_display: "none",
     timings: {},
     integration_errors: [],
     tts_failed: false,
@@ -158,6 +157,7 @@ describe("Practice", () => {
             explanation: "Adding the verb sounds more natural.",
             pattern: "subject + sem + adjective",
           },
+          show_repeat_tip: true,
         }),
       ],
       next_cursor: null,
@@ -185,6 +185,7 @@ describe("Practice", () => {
             suggestion: "Tukaj sem",
             explanation: "This word order sounds more natural in conversation.",
           },
+          show_repeat_tip: false,
         }),
       ],
       next_cursor: null,
@@ -195,5 +196,27 @@ describe("Practice", () => {
     expect(await screen.findByText("Fluency tip")).toBeVisible();
     expect(screen.getByText("This word order sounds more natural in conversation.")).toBeVisible();
     expect(screen.queryByText("Mistakes")).not.toBeInTheDocument();
+  });
+
+  it("shows a friendly message when practice fails with a server error", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "history").mockResolvedValue({
+      turns: [turn(1, "2026-01-01T00:00:00Z")],
+      next_cursor: null,
+    });
+    vi.spyOn(api, "message").mockRejectedValue(
+      new ApiError("OpenRouter returned 402", 502, "server"),
+    );
+
+    renderPractice({ awaiting_topic_change_opener: false });
+    expect(await screen.findByText("turn 1")).toBeVisible();
+
+    await user.type(screen.getByPlaceholderText("Write something in Slovenian"), "Živjo");
+    await user.click(screen.getByRole("button", { name: "Send" }));
+
+    expect(
+      await screen.findByText("Practice is temporarily unavailable. Please try again."),
+    ).toBeVisible();
+    expect(screen.queryByText("OpenRouter returned 402")).not.toBeInTheDocument();
   });
 });

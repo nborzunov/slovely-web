@@ -36,7 +36,10 @@ for (const legalPage of [
 
 test("Try Slovely opens the platforms page", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Try Slovely/i }).first().click();
+  await page
+    .getByRole("link", { name: /Try Slovely/i })
+    .first()
+    .click();
   await expect(page).toHaveURL(/\/get$/);
   await expect(page.getByRole("heading", { name: "Get Slovely" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Telegram" })).toBeVisible();

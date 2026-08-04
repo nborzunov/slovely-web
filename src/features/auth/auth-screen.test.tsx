@@ -9,9 +9,8 @@ vi.mock("../../shared/session/SessionProvider", () => ({
 }));
 
 vi.mock("../../shared/config/env", async () => {
-  const actual = await vi.importActual<typeof import("../../shared/config/env")>(
-    "../../shared/config/env",
-  );
+  const actual =
+    await vi.importActual<typeof import("../../shared/config/env")>("../../shared/config/env");
   return {
     ...actual,
     telegramBotUrl: "https://t.me/slovely_development_bot",
