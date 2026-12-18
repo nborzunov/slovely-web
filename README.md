@@ -1,36 +1,51 @@
-# slovely-web
+# Slovely — Web
 
-Learner-facing browser client for the Slovely tutor. It shares the internal user account, learning settings, state, and conversation history with Telegram.
+The learner-facing web client for Slovely, an AI-powered Slovenian language tutor. Learners can practice conversations, receive corrections and manage learning preferences through a browser, using the same account and learning history as the Telegram client.
 
-## Local setup
+## Features
 
-```bash
-cp .env.example .env.local
-# Safe public defaults are committed in .env.defaults; add only deployment overrides locally.
-npm install
-npm run dev
-```
-
-The default API is `http://localhost:8080`. Provider client IDs are public identifiers; secrets and service tokens must never be placed in frontend environment variables.
-
-## Commands
-
-- `npm run dev` - local Vite server
-- `npm run check` - formatting, lint, types, tests, and production build
-- `npm run contract:generate` - regenerate API types from `openapi/openapi.yaml`
-- `npm run test:e2e` - Playwright browser suite
+- Guided onboarding and account management.
+- Conversational language practice, including voice recording and feedback.
+- Learning preferences, topic selection and localization.
+- Typed REST API integration and session handling.
 
 ## Architecture
 
-Feature code lives under `src/features`; API/session infrastructure, localization, design tokens, and primitives live under `src/shared`. The checked-in OpenAPI snapshot is copied from `slovely-spec/api/openapi.yaml`, then used to generate deterministic TypeScript types.
+Built with React, TypeScript and Vite. Feature modules live under [src/features](src/features); API integration, session handling, localization and reusable UI primitives live under [src/shared](src/shared).
 
-Access tokens remain in memory. Refresh uses the backend's HttpOnly, Secure, SameSite cookie with `credentials: include`; the app does not persist refresh tokens in JavaScript-readable storage.
+The client uses generated TypeScript API types. Access tokens remain in memory; session refresh uses the backend's HttpOnly cookie rather than storing refresh tokens in JavaScript-readable storage.
 
-## Repository policy
+**Stack:** React, TypeScript, Vite, i18next, Zod, Vitest and Playwright.
 
-- `main` is protected: direct pushes are disabled.
-- Pull requests require formatting, lint, strict type checking, tests, production build, OpenAPI drift, browser smoke, and accessibility checks.
-- At least one owner review is required for changes to authentication, session handling, API contracts, deployment, or security headers.
-- Secrets and backend service tokens must never be exposed through public frontend environment variables.
+## Local development
 
-See `CODEOWNERS` for ownership and the implementation worktree for setup instructions.
+Requires Node.js 22 or later and a running [Slovely REST API](https://github.com/nborzunov/slovely-rest).
+
+```bash
+cp .env.example .env.local
+npm ci
+npm run dev
+```
+
+Review `.env.defaults` and `.env.example` for configuration. The default API origin is `http://localhost:8080`. Never place backend secrets or service tokens in frontend environment variables.
+
+## Verification
+
+```bash
+npm run check
+npm run test:e2e
+```
+
+`npm run check` checks formatting, lint, types, unit tests and the production build. The browser suite uses Playwright.
+
+Generated API types are checked in. Contract regeneration and drift verification require access to the separately maintained API specification; these operations are not standalone in the public checkout.
+
+## Related repositories
+
+- [slovely-rest](https://github.com/nborzunov/slovely-rest) — backend API
+- [slovely-telegram](https://github.com/nborzunov/slovely-telegram) — Telegram client
+- [slovely-admin](https://github.com/nborzunov/slovely-admin) — operator dashboard
+
+## License
+
+[MIT](LICENSE)
